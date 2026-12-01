@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hogwarts 30</title>
+<meta name="theme-color" content="#0a1330">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hogwarts 30">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful but a little solemn, like a letter from a school of magic
+   IDEA a castle advent calendar, each casella is a sealed lesson
+   PICTURE a night tower under the stars, bronze glints
+   COLOUR midnight blue, bronze, parchment (one palette, both themes)
+   TYPE Cinzel titles, EB Garamond body; LAYOUT one phone-first column */
+:root{color-scheme:dark;--bg:#0b1638;--card:#14255a;--line:#3a4f8a;--ink:#eef1fa;--mute:#aab5d6;--br:#b8864b;--br2:#e3bc7e;--parch:#f4e7c9;--ok:#5fb07a;--no:#c0504d;--hf:#e8b923}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#070d24}body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1.2px 1.2px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 72% 12%,#fff9 50%,transparent),radial-gradient(1.4px 1.4px at 40% 62%,#fff6 50%,transparent),radial-gradient(1px 1px at 88% 48%,#fff8 50%,transparent),radial-gradient(1.2px 1.2px at 24% 84%,#fff6 50%,transparent),radial-gradient(1px 1px at 60% 90%,#fff7 50%,transparent),radial-gradient(1px 1px at 52% 34%,#e3bc7e 50%,transparent),radial-gradient(ellipse at 50% -10%,#1f3a80 0%,#0e1a40 50%,#070d24 100%);background-size:260px 260px,310px 310px,230px 230px,280px 280px,350px 350px,300px 300px,400px 400px,100% 100%}
+html,body{margin:0;color:var(--ink);font:17px/1.55 "EB Garamond",Georgia,serif;overflow-x:clip}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,7vw,44px)}h2{font-size:24px}h3{font-size:18px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:600 16px "EB Garamond",serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--br);background:var(--br);color:#1a1206;cursor:pointer;touch-action:manipulation}
+button.ghost{background:transparent;color:var(--br2)}button.link{background:none;border:0;color:inherit;text-decoration:underline;padding:6px;min-height:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--br2);outline-offset:2px}button:disabled{opacity:.5}
+input{font:16px "EB Garamond",serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0d1a3d;color:var(--ink)}
+.parch input{background:#fffaf0;color:#2b2112;border-color:#c9b48a}
+label{display:grid;gap:4px}
+.mute{color:var(--mute)}.small{font-size:14px}.center{text-align:center}
+.hero{position:relative;min-height:300px;background:linear-gradient(#060c22,#12214a);overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:28px max(4vw,16px) 26px;max-width:860px;margin:0 auto;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.kick{font-family:Cinzel,serif;color:var(--br2);font-size:14px}
+.bar{height:10px;border-radius:9px;background:#0d1a3d;border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--br),var(--br2))}
+.sec{padding:26px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.tile{aspect-ratio:3/4;border-radius:12px;border:1px solid rgba(227,188,126,.3);background:linear-gradient(180deg,#1a3170,#122253);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;text-align:center}
+.tile b{font:700 30px Cinzel,serif}.tile span{font-size:12px;color:var(--mute);line-height:1.15}
+.tile.locked{opacity:.5}.tile.gone{opacity:.35;background:#0b1430;border-style:dashed}.tile.gone b{text-decoration:line-through}.tile.locked svg{width:20px;height:20px}
+.tile.open{border-color:var(--br2);box-shadow:0 0 0 1px var(--br2),0 0 22px rgba(236,201,143,.35)}
+@media(prefers-reduced-motion:no-preference){.tile.open{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 1px var(--br2),0 0 34px rgba(236,201,143,.6)}}}
+.tile.done{background:radial-gradient(circle at 50% 40%,#d9ad6c,#8a5f27);color:#1a1206;border-color:#e7c48c}.tile.done span{color:#3a2710}
+.tile.final{grid-column:1/-1;aspect-ratio:auto;min-height:96px;flex-direction:row;gap:14px;background:linear-gradient(90deg,#1d3168,#2a1f4a)}.tile.final b{font-size:22px}
+.runes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rune{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px 4px 6px;font:700 18px Cinzel,serif}.rune svg{width:28px;height:28px}
+.card{background:linear-gradient(180deg,#172b63,#122253);border:1px solid rgba(227,188,126,.35);box-shadow:inset 0 0 0 3px #122253,inset 0 0 0 4px rgba(227,188,126,.18);border-radius:14px;padding:18px}
+.scarf{height:12px;background:repeating-linear-gradient(-45deg,#1a2f6e 0 16px,#b8864b 16px 22px,#1a2f6e 22px 26px,#b8864b 26px 32px)}
+.hero svg.eagle{position:absolute;inset:auto;left:max(4vw,16px);top:22px;width:92px;height:92px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.seal{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2b4a9c,#0e1a40);display:grid;place-items:center;box-shadow:0 3px 0 #08112c,0 6px 14px rgba(0,0,0,.35)}.seal svg{width:62px;height:62px}
+h2{color:var(--br2)}.parch h2{color:#5a3b10}
+.parch{background:var(--parch);color:#2b2112;border-radius:6px;padding:28px clamp(18px,5vw,40px);box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:18px}
+.parch h2{color:#5a3b10;text-align:center;font-size:20px}.parch button.ghost{color:#5a3b10;border-color:#5a3b10}
+.screen{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:30px 0}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;background:#0d1a3d;color:var(--ink);border:1px solid var(--line);font-weight:400}
+label.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px}label.opt input{width:20px;height:20px;flex:none}
+.hat{width:180px;height:180px;margin:0 auto;display:block}
+@media(prefers-reduced-motion:no-preference){.think .hat{animation:wob 1.2s ease-in-out infinite}@keyframes wob{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}}
+.speech{min-height:96px;font-size:22px;font-style:italic;margin-top:18px}
+.shout{font:700 clamp(36px,10vw,56px) Cinzel,serif;font-style:normal}.huff{color:var(--hf)}.rav{color:var(--br2)}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0}.top h2{flex:1}
+.msg{display:flex;flex-wrap:wrap;gap:14px 18px;justify-content:center;margin:16px 0}.word{display:flex;gap:4px}
+.ch{display:flex;flex-direction:column;align-items:center;gap:2px;width:30px}.ch svg{width:28px;height:28px}.ch i{font:700 16px Cinzel,serif;font-style:normal;min-height:20px;color:var(--br2)}.ch i.q{color:var(--mute)}
+.unk{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin:12px 0}.unk label{display:flex;align-items:center;gap:6px}.unk svg{width:30px;height:30px;flex:none}.unk input{width:46px;text-align:center;text-transform:uppercase;font-family:Cinzel,serif}
+.mus{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:15;width:44px;height:44px;padding:0;border-radius:50%;background:rgba(10,19,48,.75);color:var(--br2);font-size:20px}.mus.off{opacity:.55}
+.owlfly{width:150px;height:130px;margin:0 auto}.owlfly svg{width:100%;height:100%;overflow:visible}
+.wl,.wr{transform-box:fill-box}.wl{transform-origin:100% 40%}.wr{transform-origin:0 40%}
+@media(prefers-reduced-motion:no-preference){.owlfly{animation:fly 1.3s cubic-bezier(.2,.8,.3,1) both}.wl{animation:flapL .22s ease-in-out 6 alternate}.wr{animation:flapR .22s ease-in-out 6 alternate}.late{animation:fade .5s 1.2s both}
+@keyframes fly{0%{transform:translate(160px,-220px) rotate(18deg) scale(.5)}70%{transform:translate(-6px,6px) rotate(-4deg) scale(1.05)}100%{transform:none}}@keyframes flapL{to{transform:rotate(38deg) scaleY(.7)}}@keyframes flapR{to{transform:rotate(-38deg) scaleY(.7)}}@keyframes fade{from{opacity:0;transform:translateY(8px)}}}
+.scr{position:relative;max-width:420px;margin:18px auto;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:var(--parch);color:#2b2112;display:grid;place-items:center;padding:24px;text-align:center;font:600 22px "EB Garamond",serif;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.date{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px;max-width:320px;margin:16px auto}.date input{text-align:center;font:700 22px Cinzel,serif}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--parch);color:#2b2112;padding:12px 18px;border-radius:10px;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:20;display:none}
+.modal{position:fixed;inset:0;background:rgba(3,7,20,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.on{display:flex}.modal>div{max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.banner{background:#3a2a10;color:var(--parch);padding:10px 14px;font-size:14px;text-align:center}
+.pg{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* giochi */
+.wd{display:grid;gap:6px;max-width:330px;margin:16px auto}.wd div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wd span{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--line);border-radius:6px;font:700 24px Cinzel,serif}
+.c2{background:var(--ok);border-color:var(--ok)!important}.c1{background:#b8922f;border-color:#b8922f!important}.c0{background:#2b3557;border-color:#2b3557!important}
+.kb{display:grid;gap:6px;margin-top:10px}.kb div{display:flex;gap:4px;justify-content:center}.kb button{flex:1;max-width:40px;padding:0;min-height:48px;background:#3a4a7a;border-color:#3a4a7a;color:var(--ink);font-family:Cinzel,serif}.kb button.w{max-width:64px;font-size:13px}
+.court{position:relative;height:60vh;max-height:520px;min-height:360px;border-radius:14px;overflow:hidden;border:1px solid var(--line);touch-action:none}.court canvas{position:absolute;inset:0;width:100%;height:100%}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:340px;margin:18px auto}.sim button{aspect-ratio:1;border-radius:18px;border:0;opacity:.45;font-size:15px;color:#fff}.sim button.lit{opacity:1;box-shadow:0 0 30px currentColor}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:400px;margin:16px auto}.mem button{aspect-ratio:1;padding:0;font-size:30px;background:var(--card);border-color:var(--line)}.mem button.up{background:var(--parch)}.mem button.ok{background:#3c6b4a;border-color:#3c6b4a}
+.ord button{display:block;width:100%;margin:8px 0;text-align:left;background:#0d1a3d;color:var(--ink);border-color:var(--line);font-weight:400}.ord button.pk{background:#22386e;border-color:var(--br2)}
+.lk{display:flex;gap:10px;justify-content:center;margin:18px 0}.lk div{display:flex;flex-direction:column;align-items:center;gap:4px}.lk b{font:700 40px Cinzel,serif;width:58px;height:70px;display:grid;place-items:center;background:#e9d6a8;color:#2b2112;border-radius:10px;box-shadow:inset 0 -6px 0 #c9b48a}.lk button{width:58px;padding:0;background:#3a4a7a;border-color:#3a4a7a;color:var(--ink)}
+.ana{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;margin:18px 0;font:700 24px Cinzel,serif;color:var(--br2)}
+.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:360px;margin:16px auto;aspect-ratio:1;background:#0d1a3d;padding:3px;border-radius:10px}.sl button{padding:0;border:0;border-radius:4px;background-size:300% 300%;min-height:0}.sl button.e{background:transparent}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mt div{display:grid;gap:8px;align-content:start}.mt button{text-align:left;background:#0d1a3d;color:var(--ink);border-color:var(--line);font-weight:400;font-size:15px}.mt button.pk{border-color:var(--br2);background:#22386e}.mt button.ok{background:#1e3a2a;border-color:var(--ok);opacity:.8}.mt button.no{border-color:var(--no)}
+.swc{position:relative;max-width:340px;margin:18px auto;height:200px}.swc .cd{position:absolute;inset:0;border-radius:18px;background:var(--parch);color:#2b2112;display:grid;place-items:center;font:700 28px Cinzel,serif;text-align:center;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.4);touch-action:none;transition:transform .25s,opacity .25s}
+.swt{height:6px;background:#0d1a3d;border-radius:4px;max-width:340px;margin:0 auto 12px;overflow:hidden}.swt i{display:block;height:100%;background:var(--br2)}
+.lift{position:relative;width:220px;height:240px;margin:10px auto}.lift .bar{position:absolute;left:0;right:0;height:10px;background:#c9c9d6;border-radius:5px;transition:bottom .08s}.lift .bar::before,.lift .bar::after{content:"";position:absolute;top:-24px;width:var(--pl,18px);height:58px;background:#2b2b35;border-radius:5px;border:2px solid #555}.lift .bar::before{left:-6px}.lift .bar::after{right:-6px}
+.bigb{width:180px;height:180px;border-radius:50%;font:700 24px Cinzel,serif;touch-action:manipulation;user-select:none}
+.pad{display:grid;justify-items:center;gap:6px;margin:12px auto;max-width:220px}.pad div{display:flex;gap:60px}.pad button{width:64px;height:52px;padding:0;background:#3a4a7a;border-color:#3a4a7a;color:var(--ink);font-size:20px}
+.mi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin:10px 0}.mi b{font-size:30px;font-weight:400}.mi input.ok{border-color:var(--ok);background:#1e3a2a}
+</style></head><body>
+<div id="app"><div class="screen center"><p class="mute">Il gufo sta arrivando…</p></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<button class="mus off" id="mus" aria-label="Musica">♪</button>
+<script>
+{
+// ===== CONFIGURAZIONE =====
+// Incolla qui l'URL dell'Apps Script (finisce con /exec). Vuoto = progressi solo sul telefono.
+const API="https://script.google.com/macros/s/AKfycbyrZf4jEb4buglzXInpJgVJWA05DmUkCoHBQieetKxLgni6yHBdhBnnzQJxfkjdynWN/exec";
+const YEAR=2026;
+// Data del primo bacio per entrare nel castello: hash di "ggmmaaaa". Vuoto = accetta qualsiasi data (solo per prove!)
+const KISS="22xtsuly6ty";
+const SCRATCH="Spero che questa cosa ti piaccia. Buona fortuna, amore ❤️";
+const GREET="Buon compleanno amore, benvenuto nei trentenni! Hai sbloccato il primo indizio per trovare il regalo.";
+const FINAL="NEI SOTTERRANEI DEL CASTELLO SONO UN OGGETTO MAGICO, A CASA SONO MOLTO PIU UMILE E VIVO IN UNA STANZA CHE PROFUMA DI BUONO. VIENI A FRUGARE QUI DENTRO, HO UN MESSAGGIO PER TE";
+const BONUS=[]; // 21 lettere = una runa per ogni lezione
+const SUBJ={2:"Storia della Magia",3:"Legilimanzia",4:"Sport babbani",5:"Incantesimi",6:"Babbanologia",7:"Trasfigurazione",8:"Difesa contro le Arti Oscure",9:"Pozioni",10:"Cura delle Creature Magiche",11:"Antiche Rune",12:"Sport babbani avanzati",13:"Divinazione",14:"Il coro della scuola",15:"Erbologia",16:"Ritratti parlanti",17:"Cura delle Creature Magiche avanzata",18:"Reparto Proibito",19:"Incantesimi di scambio",20:"I corridoi che si spostano",21:"Club dei detective",22:"Il banchetto di fine anno",23:"La Stanza delle Necessità"};
+const LESSONS={
+ 2:{t:"Chi è?",type:"who",intro:"Il professore di Storia della Magia descrive sette personaggi famosi del castello, un indizio alla volta. Scrivi chi è. Puoi chiedere un altro indizio quando vuoi, è gratis, ma un vero Corvonero ne usa pochi.",chars:[{c:["È un custode del castello e conosce ogni angolo del parco.","È mezzo gigante e ha una barba enorme.","Ha un cane gigantesco ma fifone di nome Thor.","Ha portato a Harry la sua prima torta di compleanno."],a:["4xigcvvnuu", "1em6sybxvsy", "yzz7ppdc1f"]},{c:["È una studentessa della tua stessa casa, Corvonero.","Porta degli orecchini a forma di ravanello.","Suo padre dirige una rivista un po' strana, il Cavillo.","A scuola la chiamano Lunatica."],a:["wzr3i33el", "19lkyxreojj", "281p0dgeh9t", "193cox34emy"]},{c:["Ha cinque fratelli e una sorella, e in casa non si butta via niente.","Ha una paura matta dei ragni.","Il suo topo Crosta nascondeva un segreto bello grosso.","È il migliore amico di Harry, con i capelli rossi di famiglia."],a:["255rqh9klpn","27qa5u1tfk","11qba4aj610","68kaw0irmi","25jhurevmay"]},{c:["È piccolo, con orecchie enormi e occhi grandi come palline da tennis.","Per anni ha servito una famiglia di maghi molto antipatica.","È diventato libero grazie a un calzino.","Ama definirsi un elfo libero."],a:["1id4rhaqjkl"]},{c:["È la più brava della classe, e ha sempre la mano alzata.","I suoi genitori sono dentisti babbani.","Ha un gatto rosso e arruffato di nome Grattastinchi.","Al terzo anno ha dato un pugno a Draco Malfoy."],a:["129xv74qnv2", "1cmeymhxo3e", "1i7vfhn28kh"]},{c:["Insegna una materia piena di calderoni e intrugli.","Per anni ha desiderato insegnare Difesa contro le Arti Oscure.","Da studente si faceva chiamare il Principe Mezzosangue.","Alla domanda più importante della sua vita ha risposto Sempre."],a:["2gedqm0emdx", "rddih2ww2q", "g87thgbeh0", "chi7zn8qr2", "1etjjj9vgwh"]},{c:["Guida il castello da tantissimi anni.","Ha una barba lunghissima e argentata, e occhiali a mezzaluna.","Ha una fenice di nome Fanny.","Va matto per i dolciumi, ma odia le caramelle Tuttigusti che sanno di cerume."],a:["129gprv2yyi", "1l3ncp4iyq7", "1oy6nh89l6f", "crv24vtuqt", "1sg1ktq4lsf"]}]},
+ 3:{t:"Leggi nella mente del professore",type:"wordle",w:"T1JFQklM",intro:"Il professore sta pensando a una parola di 6 lettere. Hai 6 tentativi per leggergli nella mente. Verde vuol dire lettera giusta al posto giusto, giallo lettera giusta al posto sbagliato.",hints:["Finisce con la O.","È come ti senti il sabato mattina senza impegni."]},
+ 4:{t:"Rispondi al servizio",type:"serve",intro:"Lezione di Volo annullata, oggi si gioca a tennis. L'avversario serve dall'altra parte del campo. Quando la pallina entra nella zona dorata vicino a te, toccala per rispondere. Se rispondi fai il punto, se sbagli il punto è suo. Vinci un game per superare la lezione, e occhio che i servizi diventano sempre più veloci."},
+ 5:{t:"Psicologo o mago?",type:"swipe",pass:12,secs:4,cards:[["Expelliarmus",1],["Proiezione",0],["Wingardium Leviosa",1],["Transfert",0],["Obliviate",1],["Catarsi",0],["Alohomora",1],["Sublimazione",0],["Riddikulus",1],["Resilienza",0],["Confundus",1],["Rimozione",0],["Lumos",1],["Effetto placebo",0]],intro:"Il collega dello studio accanto confonde i termini da psicologo con gli incantesimi. Ti arrivano 14 carte, una alla volta. Per ognuna scegli in fretta, Psicologia a sinistra o Incantesimo a destra. Hai 4 secondi per carta e ne servono 12 giuste."},
+ 6:{t:"Il colpo alla Gringott",type:"pick",locks:5,intro:"Stile GTA, ma a Hogwarts. La banca dei maghi ha 5 serrature magiche. Tocca lo schermo quando la lancetta passa sulla zona dorata per far scattare ogni serratura. Se sbagli, scatta l'allarme e si riparte dalla prima. Ogni serratura è più veloce della precedente."},
+ 7:{t:"Film trasfigurati",type:"multi",intro:"Qualcuno ha trasfigurato questi film in emoji. Riportali alla forma originale scrivendo il titolo.",items:[{p:"🦁👑🌅",a:["q7vk6pj2t9","mwukp9yuqj"]},{p:"🚢🧊💔",a:["25uefh3blp3"]},{p:"🏠🎈👴",a:["1kqp7rf8lmu"]},{p:"👋💔🏛️🛵",a:["17l2p0u5zup"]},{p:"🪐💰🏴‍☠️",a:["2e8bphkwb1j","euqwhdkdau"]},{p:"🔍🐠🌊",a:["18jrolryify","2bq6m222v00","13q1birmpd9"]},{p:"📖💑🌧️🛶",a:["gja38gwv81","rrdf9g7g00"]}],hints:["Uno è italiano e si svolge nella capitale.","Uno ha un pesciolino arancione con una pinna più piccola."]},
+ 8:{t:"Duello di incantesimi",type:"simon",len:7,intro:"Il tuo avversario lancia una sequenza di incantesimi. Ripetila con le bacchette nello stesso ordine. Ogni turno la sequenza si allunga. Arriva a 7 per vincere il duello."},
+ 9:{t:"Allenamento da campione",type:"lift",reps:20,secs:30,intro:"Il professore di Pozioni ha bevuto troppa pozione energetica e ti sfida in palestra. Tocca il tasto il più veloce possibile per sollevare il bilanciere. Servono 20 ripetizioni in 30 secondi, e ogni 5 ripetizioni aggiunge un disco."},
+ 10:{t:"Le creature in coppia",type:"memory",maxMoves:16,icons:["🎾","🏐","🏋️","🎮","🧠","🦉","🍝","🧙"],intro:"Le creature sono scappate dalle gabbie. Trova le 8 coppie girando due carte alla volta. Hai al massimo 16 mosse, poi le creature scappano di nuovo e si ricomincia."},
+ 11:{t:"La runa spostata",type:"enigma",answers:["6aidzotikv", "6aidzotikv", "bysd9d2egr"],intro:"Su una pietra antica, accanto a un vecchio cappello, c'è scritto\n\nXQD FRVD FKH RJJHWWLYDPHQWH YD FDSLWD QHOOD YLWD H FKH OH FRVH DUULYDQR D WHPSR GHELWR\n\nOgni lettera è stata spostata dello stesso numero di posti nell'alfabeto. Decifra la frase e scrivila qui sotto.",hints:["Lo spostamento è uguale alle decine dei tuoi anni.","Sposta ogni lettera di 3 posti indietro. La D diventa A, la X diventa U."]},
+ 12:{t:"Palleggi contro il muro",type:"wall",goal:20,intro:"Anche i maghi ogni tanto si allenano a tennis contro il muro del castello. Muovi la racchetta col dito e rimanda la pallina. Servono 20 colpi di fila senza farla cadere."},
+ 15:{t:"Taglia gli ingredienti",type:"ninja",goal:25,intro:"Il professore di Erbologia lancia in aria gli ingredienti per le pozioni. Tagliali strisciando il dito sullo schermo. Ne servono 25. Attento ai dischi di Ultimo, se ne tagli tre si ricomincia."},
+ 16:{t:"Il ritratto confuso",type:"slide",img:"foto.jpg",intro:"Qualcuno ha fatto un incantesimo a questo ritratto e i pezzi si sono mescolati. Tocca un pezzo vicino allo spazio vuoto per spostarlo e rimetti a posto il ritratto."},
+ 17:{t:"Flappy Gufo",type:"flappy",goal:15,intro:"Il tuo gufo deve consegnare una lettera dall'altra parte del castello. Tocca lo schermo per farlo salire e passa tra le torri senza sbattere. Servono 15 torri."},
+ 19:{t:"Parole scambiate",type:"anagram",answers:["1pnieh31sy1"],words:["questa","te","la","dedica","stasera"],intro:"Un incantesimo di scambio ha mescolato le lettere di ogni parola di questa frase. Rimettile in ordine e scrivi la frase giusta.",hints:["La prima parola è QUESTA.","L'ultima parola è STASERA."]},
+ 20:{t:"Il labirinto del castello",type:"maze",cols:9,rows:13,intro:"I corridoi del castello si sono spostati di nuovo e sei rimasto al buio con una candela. Trova l'uscita dorata. Striscia il dito o usa le frecce, la candela scivola finché il corridoio va dritto."},
+ 21:{t:"Il mistero della torta scomparsa",type:"giallo",intro:"Alla vigilia del banchetto è sparita la torta di compleanno dalle cucine del castello. Leggi le testimonianze e scopri chi è stato.",clues:["Vicino al piatto vuoto ci sono impronte di scarpe numero 43.","Il guardiacaccia porta scarpe numero 52, e si lamenta che non le trova mai.","La bibliotecaria è rimasta in biblioteca fino a mezzanotte. Il registro delle firme lo conferma.","Il fantasma della torre non può toccare gli oggetti, ci passa attraverso.","Il professore di Pozioni ha i baffi sporchi di panna e dice che è schiuma da barba.","Il gufo di Kevin era in volo per consegnare una lettera, ha il timbro della posta come prova."],suspects:["Il guardiacaccia","La bibliotecaria","Il fantasma della torre","Il professore di Pozioni","Il gufo di Kevin"],a:3,reveal:"Caso risolto! Il professore di Pozioni aveva il 43 di scarpe e la panna nei baffi. Ha confessato: voleva assaggiare solo una fetta, poi le cose gli sono sfuggite di mano."},
+ 22:{t:"Riconosci la canzone",type:"tune",pass:5,intro:"Il carillon del banchetto suona sei melodie famose. Ascoltale e scegli il titolo giusto. Ne servono 5 su 6.",songs:[{"n":[["G4",0.75],["G4",0.25],["A4",1],["G4",1],["C5",1],["B4",2],["G4",0.75],["G4",0.25],["A4",1],["G4",1],["D5",1],["C5",2]],"o":["Tanti auguri a te","Fra Martino","Notturno di Chopin","Inno di Mameli"],"a":0},{"n":[["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",0.5],["E5",4]],"o":["Per Elisa","Inno di Mameli","Tanti auguri a te","Jingle Bells"],"a":3},{"n":[["C4",1],["D4",1],["E4",1],["C4",1],["C4",1],["D4",1],["E4",1],["C4",1],["E4",1],["F4",1],["G4",2],["E4",1],["F4",1],["G4",2]],"o":["Tanti auguri a te","Jingle Bells","Fra Martino","Notturno di Chopin"],"a":2},{"n":[["E5",0.5],["D#5",0.5],["E5",0.5],["D#5",0.5],["E5",0.5],["B4",0.5],["D5",0.5],["C5",0.5],["A4",2]],"o":["Fra Martino","Per Elisa","Inno di Mameli","Jingle Bells"],"a":1},{"n":[["A#4",1],["G5",2],["F5",0.5],["G5",0.5],["F5",1.5],["D#5",0.5],["A#4",2],["G5",1],["C5",0.5],["C6",1],["G5",0.5],["A#5",1.5],["G#5",0.5],["G5",2]],"o":["Notturno di Chopin","Tanti auguri a te","Fra Martino","Per Elisa"],"a":0},{"n":[["D5",0.75],["D5",0.25],["D5",1],["D5",0.75],["E5",0.25],["D5",1],["G5",2],["G5",0.75],["F#5",0.25],["E5",0.75],["D5",0.25],["C5",1],["B4",1],["A4",2]],"o":["Jingle Bells","Per Elisa","Notturno di Chopin","Inno di Mameli"],"a":3}]},
+ 18:{t:"Il lucchetto del Reparto Proibito",type:"lock",a:"45dk0aw6yu",intro:"Il Reparto Proibito della biblioteca è chiuso con un lucchetto a 4 cifre. Sulla porta qualcuno ha lasciato degli appunti che solo tu puoi capire.",clues:["Prima cifra, la seconda cifra del nostro amato numero di maglia.","Seconda cifra, i giorni di preavviso che mi hai dato per la partita di beach.","Terza cifra, la prima cifra del giorno in cui siamo andati alla sagra pazzeschissima.","Quarta cifra, la seconda cifra del mese in cui ci siamo conosciuti."],hints:["La seconda cifra è alta, la quarta è la più bassa possibile."]},
+ 13:{t:"Quanto conosci Ari?",type:"quiz",pass:7,intro:"La professoressa di Divinazione dice che un vero mago deve saper leggere nel cuore della persona che ama. Quanto conosci Ari? Ne servono almeno 7 giuste su 9.",qs:[{"q": "Il mio colore preferito?", "o": ["Blu", "Nero", "Rosso", "Verde"], "a": "9pw525gpon"}, {"q": "Come prendo il caffè?", "o": ["Macchiato caldo", "Decaffeinato con lo zucchero", "Macchiato freddo", "Espresso amaro"], "a": "1y0jdrwj2i"}, {"q": "Il mio film preferito?", "o": ["Il mondo prima di te", "Notting Hill", "Le pagine della nostra vita", "Titanic"], "a": "28kaa6t6hph"}, {"q": "Dove vorrei andare in viaggio?", "o": ["Giappone", "Messico", "Australia", "Islanda"], "a": "1ic6743lpgi"}, {"q": "Cosa ho pensato la prima volta che mi hai scritto?", "o": ["Che soggetto", "Finalmente!", "Ma chi è questo?", "Che carino"], "a": "1tqlytbggdm"}, {"q": "La mia cantante preferita?", "o": ["Ultimo", "Tiziano Ferro", "Marco Mengoni", "Vasco Rossi"], "a": "1wufxxfr4qq"}, {"q": "La parola che dico più spesso?", "o": ["Oggettivamente", "Tipo", "Assolutamente", "Praticamente"], "a": "1m4fngys9cv"}, {"q": "La sensazione che mi caratterizza?", "o": ["Ottimismo", "Testardaggine", "Curiosità", "Ansia"], "a": "vndmfy244e"}, {"q": "Cosa mi fa arrabbiare subito?", "o": ["Bugie", "Chi mastica rumorosamente", "Il disordine", "Ritardi"], "a": "134dcdj036k"}]},
+ 14:{t:"Prove per il coro",type:"quiz",pass:6,intro:"Il coro della scuola cerca nuove voci, ma prima devi dimostrare di conoscere la musica babbana. Chi canta queste canzoni? Ne servono 6 giuste su 7.",qs:[{"q":"16 marzo","o":["Blanco","Achille Lauro","Mahmood","Tananai"],"a":"s076qbav6y"},{"q":"Albachiara","o":["Ligabue","Lucio Dalla","Zucchero","Vasco Rossi"],"a":"1fgaagqn38t"},{"q":"Se mi lasci non vale","o":["Lucio Battisti","Julio Iglesias","Gianni Morandi","Pupo"],"a":"2bz55i01lq3"},{"q":"La canzone del sole","o":["Fabrizio De André","Gianni Morandi","Adriano Celentano","Lucio Battisti"],"a":"1ax5esns327"},{"q":"Non succederà più","o":["Patty Pravo","Mina","Raffaella Carrà","Claudia Mori"],"a":"ltgeom9ve"},{"q":"Gianna","o":["Edoardo Bennato","Lucio Dalla","Francesco Guccini","Rino Gaetano"],"a":"64sruvf2jh"},{"q":"Altrove","o":["Tiziano Ferro","Ultimo","Marco Mengoni","Ermal Meta"],"a":"1wufxxfr4qq"}]},
+};
+const DEF_PEGNI=["10 baci extra", "Un massaggio di 10 minuti ad Ari", "Fai un balletto stupido", "Sentire una canzone di Ultimo insieme", "Farti il solletico per 2 minuti", "Imitare un animale", "Offrirmi un gelato", "Offrirmi un caffè", "Il film lo scelgo io", "Mandarmi subito una foto buffa (che non si elimina)", "Farmi un complimento", "Scelgo io cosa sentire in macchina", "Cucinarmi una cena", "Ballare un lento con me, anche senza musica"];
+const DEF_PREMI={7:"Buono per una cena scelta da te",11:"Buono per un massaggio",15:"Buono per una serata di GTA senza lamentele",19:"Buono per una colazione a letto"};
+const DEF_WHEEL=["Un bacio", "Ritenta domani", "Un abbraccio", "Un caffè", "Un massaggio di 5 minuti", "Ritenta domani", "Scegli il film", "Una colazione", "Un complimento", "Scegli cosa ti va di fare e accetto in ogni caso", "Serata giochi con Ari", "Scegli tu la musica in macchina per tutto il viaggio"];
+const DEF_OWL="Ottimo lavoro, mago. Il gufo con il prossimo messaggio è già in volo.";
+const SORTQ=[
+ {q:"Il tuo sabato ideale?",o:["Palestra di mattina presto","Partita a beach con gli amici","Una serata intera alla console","Divano, birra e una bella chiacchierata"]},
+ {q:"Un amico ti racconta un problema. Tu…",o:["Ascolto e faccio domande","Gli propongo subito una soluzione","Gli offro da bere","Analizzo tutto, anche il linguaggio non verbale"]},
+ {q:"Cosa porteresti a Hogwarts?",o:["Una bacchetta di riserva","Il pallone da beach","Il joystick","Un taccuino per gli appunti"]},
+ {q:"Il superpotere che vorresti?",o:["Leggere nel pensiero","Non stancarmi mai","Il teletrasporto","Rigiocare ogni partita"]}];
+const HAT=[["Mmm… vediamo, vediamo.",2400],["Una testa piena di pensieri. E un fisico da palestra, interessante.",3200],["Leale, paziente, sempre pronto a una partita con gli amici…",3000],["Non ho dubbi.",1800],["TASSOROSSO!",2600,"huff"],["…",1600],["Ehm. No. Aspetta.",2000],["Scusa, sono un cappello di una certa età.",2600],["Uno che passa le giornate a leggere nella mente delle persone?",3000],["Ma è ovvio.",1800],["CORVONERO!",0,"rav"]];
+
+// ===== utilità
+function h(str,seed=7){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function nm(s){s=String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();s=s.replace(/^(il|lo|la|i|gli|le|l|un|una|uno) /,"");return s.replace(/ /g,"")}
+const H=x=>h(nm(x));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function rng(seed){return()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}}
+function shuffle(a,seed){const r=seed==null?Math.random:rng(seed);a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const $=s=>document.querySelector(s);
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// ===== rune
+const LETTERS=[...new Set(FINAL.replace(/[^A-Z]/g,""))];
+const SHAPES=shuffle([...Array(30)].map((_,i)=>({m:(i%15)+1,d:i>=15})),11);
+const ORDER=shuffle(LETTERS,23);
+const LD=[];for(let d=2;d<=22;d++)if(!BONUS.includes(d))LD.push(d);
+const GL={},DAYLET={};ORDER.forEach((L,i)=>{GL[L]=SHAPES[i];if(LD[i])DAYLET[LD[i]]=L});
+function glyph(L){const g=GL[L];if(!g)return"";const s=[];[[4,4,24,4],[24,4,24,24],[4,24,24,24],[4,4,4,24]].forEach((q,i)=>{if(g.m&(1<<i))s.push(`<line x1="${q[0]}" y1="${q[1]}" x2="${q[2]}" y2="${q[3]}"/>`)});if(g.d)s.push('<circle cx="14" cy="14" r="3" fill="currentColor" stroke="none"/>');if([1,2,4,8].includes(g.m))s.push('<path d="M8 20 L12 16"/>');return`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-label="runa">${s.join("")}</svg>`}
+const EAGLE='<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="rv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3a6e"/><stop offset=".5" stop-color="#121a36"/><stop offset="1" stop-color="#05070f"/></linearGradient><linearGradient id="rw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34488a"/><stop offset="1" stop-color="#0a0f22"/></linearGradient></defs><g stroke="#c8924e" stroke-width="2.2" stroke-linejoin="round"><path d="M70 50 C80 38 98 38 108 48 C114 54 116 62 115 70 C134 76 154 92 166 112 L198 156 L182 150 L186 160 L160 138 C148 144 130 148 112 146 C94 144 80 134 74 118 C70 106 72 94 78 84 L72 72 Z" fill="url(#rv)"/><path d="M74 48 C58 47 42 53 26 64 C40 63 52 64 60 66 C64 70 70 72 76 72 Z" fill="#1a1f2e"/><path d="M76 72 L70 80 L78 78 L74 88 L82 84 L80 94 L86 86" fill="url(#rv)"/><path d="M90 86 C120 82 150 98 170 126 C148 122 124 124 104 130 C94 118 88 100 90 86 Z" fill="url(#rw)"/></g><g fill="none" stroke="#c8924e" stroke-width="1.5" stroke-linecap="round"><path d="M104 96 C124 100 140 110 154 122 M100 108 C118 112 132 118 144 126"/><path d="M106 146 L102 172 M96 174 L102 172 L108 176 M120 146 L118 172 M112 174 L118 172 L124 176" stroke-width="2.6"/></g><circle cx="88" cy="58" r="5" fill="#e3bc7e"/><circle cx="87" cy="58" r="2.4" fill="#05070f"/><path d="M32 62 C46 60 58 61 70 64" fill="none" stroke="#c8924e" stroke-width="1.2"/></svg>';
+const OWL='<div class="owlfly" aria-hidden="true"><svg viewBox="0 0 160 140"><g class="wl"><path d="M58 70 C30 50 10 52 2 66 C18 64 28 70 34 80 C24 80 16 86 14 94 C30 88 44 90 56 96 Z" fill="#8a6a45"/></g><g class="wr"><path d="M102 70 C130 50 150 52 158 66 C142 64 132 70 126 80 C136 80 144 86 146 94 C130 88 116 90 104 96 Z" fill="#8a6a45"/></g><ellipse cx="80" cy="80" rx="26" ry="32" fill="#a5835a"/><ellipse cx="80" cy="88" rx="17" ry="22" fill="#e8d6b0"/><path d="M58 52 L64 40 L70 54 Z M102 52 L96 40 L90 54 Z" fill="#a5835a"/><circle cx="70" cy="64" r="10" fill="#f4e7c9"/><circle cx="90" cy="64" r="10" fill="#f4e7c9"/><circle cx="70" cy="64" r="5" fill="#1a1206"/><circle cx="90" cy="64" r="5" fill="#1a1206"/><path d="M76 72 L80 80 L84 72 Z" fill="#c8924e"/><g transform="translate(66 108) rotate(-6)"><rect width="30" height="20" rx="2" fill="#f4e7c9" stroke="#b8864b"/><path d="M0 0 L15 11 L30 0" fill="none" stroke="#b8864b"/><circle cx="15" cy="12" r="4" fill="#9b2c2c"/></g></svg></div>';
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const HATSVG='<svg class="hat" viewBox="0 0 200 200"><ellipse cx="100" cy="172" rx="86" ry="16" fill="#3b2a18"/><path d="M40 168 C70 150 80 110 92 70 C98 48 104 30 128 18 C118 40 124 54 120 74 C116 104 128 140 160 168 Z" fill="#6b4a2a"/><path d="M92 70 C98 48 104 30 128 18 C118 40 124 54 120 74 Z" fill="#7d5833"/><path d="M60 150 C90 140 120 140 146 152" stroke="#3b2a18" stroke-width="5" fill="none"/><path d="M84 112 q10 8 24 0" stroke="#3b2a18" stroke-width="4" fill="none"/></svg>';
+function castle(){const r=rng(5);let st="";for(let i=0;i<70;i++)st+=`<circle cx="${(r()*100).toFixed(1)}%" cy="${(r()*55).toFixed(1)}%" r="${(r()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
+return`<svg preserveAspectRatio="xMidYMax slice" viewBox="0 0 800 300" aria-hidden="true">${st}<circle cx="640" cy="70" r="34" fill="#f4e7c9"/><circle cx="652" cy="62" r="30" fill="#0b1636"/><path d="M0 300 L0 250 Q200 225 400 245 T800 238 L800 300Z" fill="#0d1a3d"/>
+<g fill="#152a5e"><rect x="430" y="120" width="44" height="160"/><path d="M424 122 L452 52 L480 122Z"/><rect x="500" y="170" width="120" height="110"/><rect x="520" y="140" width="30" height="40"/><path d="M516 142 L535 96 L554 142Z"/><rect x="590" y="150" width="34" height="130"/><path d="M586 152 L607 92 L628 152Z"/><rect x="360" y="190" width="80" height="90"/><rect x="330" y="160" width="36" height="120"/><path d="M326 162 L348 108 L370 162Z"/><rect x="640" y="200" width="70" height="80"/></g>
+<g fill="#ecc98f"><rect x="446" y="140" width="8" height="12" rx="4"/><rect x="532" y="200" width="7" height="10" rx="3"/><rect x="600" y="180" width="6" height="10" rx="3"/><rect x="342" y="190" width="6" height="10" rx="3"/><rect x="560" y="220" width="7" height="10" rx="3"/></g></svg>`}
+
+// ===== tempo (ora di Roma). #prova nell'URL sblocca tutto per i test
+function romeParts(){const f=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});const o={};f.formatToParts(new Date()).forEach(p=>o[p.type]=p.value);return o}
+function today(){const o=romeParts();return`${o.year}-${o.month}-${o.day}`}
+const preview=location.hash==="#prova";
+const isOpen=d=>preview||today()>=`${YEAR}-12-${String(d).padStart(2,"0")}`;
+const isClosed=d=>!preview&&d<23&&today()>`${YEAR}-12-${String(d).padStart(2,"0")}`&&!(P.days[d]&&P.days[d].solved);
+function untilMidnight(){const o=romeParts();const m=24*60-(+o.hour*60+ +o.minute);return`${Math.floor(m/60)} h ${m%60} min`}
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+
+// ===== stato
+const NS=preview?"kvp-":"kv-";
+let ME=ls.get(NS+"me"); // {id,nick,h}
+let P=Object.assign(blank(),ls.get(NS+"prog")||{});
+let S={wheel:DEF_WHEEL,pegni:DEF_PEGNI,letters:{},premi:DEF_PREMI,paid:[],riscattati:[]};Object.assign(S,ls.get(NS+"set")||{});
+let stage=ME?"":"letter",V={v:"home",d:0},sortI=0,sortA=[],hatI=-1,msg="",warn="",G={};
+function blank(){return{sorted:false,answers:[],days:{},pegni:[],prizes:[],free:0,log:[],updated:0}}
+const dayRec=d=>P.days[d]||(P.days[d]={attempts:0,wrong:[],hints:0,solved:false});
+const solvedDays=()=>Object.keys(P.days).filter(d=>P.days[d].solved&&+d<23).map(Number);
+const points=()=>solvedDays().reduce((s,d)=>s+(P.days[d].surrender?1:Math.max(2,10-2*(P.days[d].hints||0))),0);
+let outLog=ls.get(NS+"outlog")||[],outPeg=ls.get(NS+"outpeg")||[];
+function log(type,day,detail){const e={t:Date.now(),type,day:day||"",detail:String(detail||"").slice(0,140)};P.log.push(e);if(P.log.length>200)P.log=P.log.slice(-200);outLog.push(e)}
+
+// ===== server (Google Sheet)
+async function api(action,body){if(!API)throw new Error("noapi");const r=await fetch(API,{method:"POST",body:JSON.stringify(Object.assign({action},body||{}))});const j=await r.json();if(!j.ok)throw Object.assign(new Error(j.error||"errore"),{code:j.error});return j}
+let st=null,saving=false,again=false;
+function save(){P.updated=Date.now();ls.set(NS+"prog",P);ls.set(NS+"outlog",outLog);ls.set(NS+"outpeg",outPeg);clearTimeout(st);st=setTimeout(push,700)}
+async function push(){if(!API||!ME||preview&&!ME.id)return;if(saving){again=true;return}saving=true;const lg=outLog.slice(),pg=outPeg.slice();
+ try{await api("save",{id:ME.id,h:ME.h,data:P,log:lg,pegni:pg,solved:solvedDays().length,points:points()});outLog=outLog.slice(lg.length);outPeg=outPeg.slice(pg.length);ls.set(NS+"outlog",outLog);ls.set(NS+"outpeg",outPeg);if(warn){warn="";render()}}
+ catch(e){console.warn(e);if(e.code==="auth"){ME=null;ls.set(NS+"me",null);stage="login";render()}else if(!warn){warn="Il gufo non riesce a raggiungere il castello. I progressi sono al sicuro sul telefono e verranno inviati appena possibile.";render()}}
+ saving=false;if(again){again=false;push()}}
+async function loadSettings(){try{const j=await api("settings");S={wheel:j.wheel&&j.wheel.length>=2?j.wheel:DEF_WHEEL,pegni:j.pegni&&j.pegni.length?j.pegni:DEF_PEGNI,letters:j.letters||{},premi:Object.assign({},DEF_PREMI,j.premi||{}),paid:j.paid||[],riscattati:j.riscattati||[]};ls.set(NS+"set",S);if(P.scratched||!P.gate)render()}catch(e){}}
+
+// ===== UI di base
+let tt;function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>e.style.display="none",3800)}
+function modal(html){$("#mbox").innerHTML=html;$("#modal").classList.add("on")}
+function closeModal(){$("#modal").classList.remove("on")}
+const ADMIN=location.hash==="#admin";let AD=null;
+function adminView(){const pw=sessionStorage.getItem("kv-admin");
+ if(!API)return`<div class="wrap screen"><div class="parch center"><h2>Pannello di Arianna</h2><p>Il pannello funziona quando l'app è collegata al Google Sheet.</p></div></div>`;
+ if(!pw||!AD)return`<div class="wrap screen"><div class="parch center"><div class="seal">${EAGLE}</div><h2>Pannello di Arianna</h2><form id="af" style="display:grid;gap:12px;max-width:300px;margin:14px auto 0"><input id="apw" type="password" placeholder="Parola d'ordine admin" value="${esc(pw||"")}" required><p class="small" id="ferr" style="color:#9b2c2c;margin:0"></p><button type="submit">Entra</button></form></div></div>`;
+ const fmt=t=>t?new Date(t).toLocaleString("it-IT",{timeZone:"Europe/Rome",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"mai";
+ return`<main class="wrap" style="padding-top:60px;padding-bottom:60px"><div class="row"><h1 style="flex:1;font-size:28px">Pannello di Arianna</h1><button class="ghost" data-a="adRefresh">Aggiorna</button></div>
+${AD.players.map(p=>{const d=p.data||{},days=d.days||{};return`<section class="card" style="margin:16px 0"><h2>${esc(p.nick)}</h2><p class="small mute">Ultimo accesso ${fmt(p.last)} · ${+p.solved||0} sfide vinte · ${+p.points||0} punti · ${d.gate?"portone aperto":"portone ancora chiuso"}${d.answers&&d.answers.length?" · al cappello ha risposto "+esc(d.answers.join(" / ")):""}</p>
+<table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:8px">${Object.keys(days).sort((a,b)=>a-b).map(k=>{const r=days[k];return`<tr style="border-top:1px solid var(--line)"><td style="padding:6px 4px"><b>${esc(k)}</b></td><td>${r.solved?"✅ "+fmt(r.at):"aperta"}</td><td>${+r.attempts||0} tent.</td><td>${+r.hints||0} aiuti</td></tr>${(r.wrong||[]).length?`<tr><td></td><td colspan="3" class="small mute" style="padding-bottom:6px">${esc(r.wrong.join(" · "))}</td></tr>`:""}`}).join("")}</table>${(d.prizes||[]).length?`<h3 style="margin-top:12px">Premi vinti alla ruota</h3>${d.prizes.map(x=>`<div class="small" style="padding:3px 0">${x.used?"✅ riscattato":"🎁 da riscattare"} · ${esc(x.text)} · lezione del ${esc(x.day)}</div>`).join("")}`:""}${(d.pegni||[]).length?`<h3 style="margin-top:12px">Pegni</h3>${d.pegni.map(x=>`<div class="small" style="padding:3px 0">${x.paid?"✅ lui dice di averlo pagato":"⏳ da pagare"} · ${esc(x.text)} · lezione del ${esc(x.day)}</div>`).join("")}`:""}</section>`}).join("")||'<p class="mute">Nessuno si è ancora registrato.</p>'}
+<section class="card" style="margin:16px 0"><h2>Pegni</h2>${AD.pegni.length?AD.pegni.map(g=>`<label class="pg"><input type="checkbox" data-a="adPaid" data-id="${esc(g.id)}" ${g.paid?"checked":""} style="width:22px;height:22px;flex:none"><span>${esc(g.text)} <span class="small mute">· ${esc(g.who)} · lezione del ${esc(g.day)}</span></span></label>`).join(""):'<p class="mute">Nessun pegno ancora.</p>'}</section>
+<section class="card"><h2>Diario</h2>${AD.diary.map(e=>`<div class="small" style="padding:4px 0;border-bottom:1px solid var(--line)">${fmt(e.t)} · <b>${esc(e.who)}</b> · ${esc(e.type)}${e.day?" · giorno "+esc(e.day):""}${e.detail?" · "+esc(e.detail):""}</div>`).join("")}</section>
+<p class="small mute">Messaggi del gufo, lista pegni e premi li modifichi nel Google Sheet.</p></main>`}
+async function adLoad(pw){const j=await api("admin",{pw});AD=j;sessionStorage.setItem("kv-admin",pw);render()}
+function render(){if(ADMIN){$("#mus").style.display="none";$("#app").innerHTML=adminView();return}stopGames();const app=$("#app");const b=(warn?`<div class="banner">${esc(warn)}</div>`:"")+(preview?'<div class="banner">Modalità prova, tutte le caselle sono aperte</div>':"");
+ if(!ME){app.innerHTML=b+(stage==="install"?installView():stage==="reg"?regView():stage==="login"?loginView():letterView());return}
+ if(!P.sorted){app.innerHTML=b+(hatI>=0?hatView():sortView());return}
+ if(!P.gate){app.innerHTML=b+gateView();return}
+ if(!P.scratched&&V.v!=="lesson"){app.innerHTML=b+scratchView();initScratch();return}
+ app.innerHTML=b+(V.v==="lesson"?lessonView(V.d):homeView());if(V.v==="lesson")startGame(V.d)}
+
+function letterView(){return`<div class="wrap screen"><div class="parch">
+<div class="seal">${EAGLE}</div><h2>Scuola di Magia e Stregoneria di Hogwarts</h2><p style="margin-top:18px">Caro Kevin,</p>
+<p>siamo lieti di informarti che, in vista del tuo trentesimo compleanno, sei stato ammesso a un corso accelerato di magia.</p>
+<p>Il corso dura 22 giorni. Ogni notte, allo scoccare della mezzanotte, si apre una nuova lezione con una sfida, che resta aperta solo fino alla mezzanotte successiva. Ogni sfida vinta ti fa conquistare una runa dell'alfabeto segreto e un giro della ruota dei premi.</p>
+<p>Il 23 dicembre, il giorno del tuo trentesimo compleanno, con le rune in mano potrai decifrare l'ultimo messaggio. Ti porterà dritto al tuo regalo.</p>
+<p>Se ti blocchi puoi chiedere aiuto al gufo, oppure arrenderti. La runa sarà tua lo stesso, ma ogni aiuto e ogni resa hanno un prezzo, da pagare di persona.</p>
+<p>Prima di cominciare devi firmare il registro degli studenti. Poi il Cappello Parlante deciderà a quale casa appartieni.</p>
+<p style="margin-top:20px"><i>Con affetto e un pizzico di magia,<br>il tuo gufo personale</i></p>
+<p class="center" style="margin-top:22px"><button data-a="${standalone()?"toReg":"toInstall"}">Continua</button></p>
+<p class="center"><button class="link small" data-a="toLogin">Sei già iscritto? Entra</button></p></div></div>`}
+function installView(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);return`<div class="wrap screen"><div class="parch center"><h2>Prima, un incantesimo di evocazione</h2>
+<p style="margin-top:14px">Per avere il castello sempre in tasca, aggiungi quest'app alla schermata Home.</p>
+${ios?`<p>Tocca il tasto <b>Condividi</b> in basso (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Poi apri l'app dalla nuova icona e continua da lì.</p>`:deferred?`<p><button data-a="install">Installa l'app</button></p>`:`<p>Apri il menu del browser (i tre puntini) e scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b>. Poi apri l'app dalla nuova icona.</p>`}
+<p style="margin-top:18px"><button class="ghost" data-a="toReg">Continua senza installare</button></p></div></div>`}
+function regView(){return`<div class="wrap screen"><div class="parch"><h2>Registro degli studenti</h2><p style="margin-top:14px">Firma il registro della scuola. La parola d'ordine ti servirà per entrare nella torre da un altro telefono.</p>
+<form id="rf" style="display:grid;gap:12px;margin-top:10px"><label>Nome<input id="rn" value="Kevin" required autocomplete="off"></label><label>Il tuo nome da mago<input id="rk" required autocomplete="username" placeholder="Es. Kevin il Saggio"></label><label>Parola d'ordine<input id="rp" type="password" required minlength="4" autocomplete="new-password"></label><label>Ripeti la parola d'ordine<input id="rp2" type="password" required autocomplete="new-password"></label><p class="small" id="ferr" style="color:#9b2c2c;margin:0"></p><button type="submit">Firma il registro</button></form>
+<p class="center"><button class="link small" data-a="toLogin">Sei già iscritto? Entra</button></p></div></div>`}
+function loginView(){return`<div class="wrap screen"><div class="parch center">${HATSVG}<h2>Bentornato al castello</h2>
+<form id="lf" style="display:grid;gap:12px;max-width:320px;margin:14px auto 0;text-align:left"><label>Nome da mago<input id="lk" required autocomplete="username"></label><label>Parola d'ordine<input id="lp" type="password" required autocomplete="current-password"></label><p class="small" id="ferr" style="color:#9b2c2c;margin:0"></p><button type="submit">Entra</button></form>
+<p class="small" style="margin-top:14px">Hai dimenticato la parola d'ordine? Chiedi ad Arianna di cancellarla, poi entra scegliendone una nuova.</p><p><button class="link small" data-a="toLetter">Torna alla lettera</button></p></div></div>`}
+function gateView(){return`<div class="wrap screen"><div class="parch center"><div class="seal">${EAGLE}</div><h2>Il portone del castello</h2>
+<p style="margin-top:14px">Per sbloccare ed entrare nel castello, un ultimo sforzo, ma facile per te. Inserisci la data di quello che è stato uno dei giorni più belli della tua vita.</p>
+<form id="gf"><div class="date"><input id="gd" inputmode="numeric" maxlength="2" placeholder="gg" aria-label="giorno" required><input id="gm" inputmode="numeric" maxlength="2" placeholder="mm" aria-label="mese" required><input id="gy" inputmode="numeric" maxlength="4" placeholder="aaaa" aria-label="anno" required></div><p class="small" id="ferr" style="color:#9b2c2c;min-height:20px;margin:0"></p><button type="submit">Apri il portone</button></form></div></div>`}
+function scratchView(){return`<div class="wrap screen"><div class="center"><div class="kick">1 dicembre</div><h2 style="margin-top:6px">Un biglietto per te</h2><p class="mute">Gratta con il dito per scoprirlo.</p></div>
+<div class="scr" id="scr"><span id="scrt"></span>${P.scratchedLog?"":'<canvas id="scc"></canvas>'}</div><p class="center" id="scg" style="visibility:${P.scratchedLog?"visible":"hidden"}"><button data-a="scrDone">Entra nella torre</button></p></div>`}
+function initScratch(){$("#scrt").textContent=SCRATCH;const cv=$("#scc");if(!cv)return;const _=0;const box=$("#scr");const W=box.clientWidth,Hh=box.clientHeight,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=Hh*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);
+ const g=c.createLinearGradient(0,0,W,Hh);g.addColorStop(0,"#b8864b");g.addColorStop(.5,"#e3bc7e");g.addColorStop(1,"#8a5a24");c.fillStyle=g;c.fillRect(0,0,W,Hh);c.fillStyle="#3a250c";c.font="600 18px 'EB Garamond',serif";c.textAlign="center";c.fillText("✦ Gratta qui ✦",W/2,Hh/2+6);
+ c.globalCompositeOperation="destination-out";let down=false,lastP=null,n=0;
+ const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const scr=e=>{const[x,y]=at(e);c.lineWidth=46;c.lineCap="round";c.beginPath();c.moveTo(...(lastP||[x,y]));c.lineTo(x,y);c.stroke();lastP=[x,y];if(++n%12===0)check()};
+ function check(){const d=c.getImageData(0,0,cv.width,cv.height).data;let clear=0;for(let i=3;i<d.length;i+=64)if(d[i]===0)clear++;if(clear/(d.length/64)>.5){cv.style.transition="opacity .6s";cv.style.opacity=0;setTimeout(()=>cv.remove(),700);$("#scg").style.visibility="visible";if(!P.scratchedLog){P.scratchedLog=1;log("biglietto grattato");save()}}}
+ cv.addEventListener("pointerdown",e=>{down=true;lastP=null;scr(e)});cv.addEventListener("pointermove",e=>{if(down)scr(e)});addEventListener("pointerup",()=>{down=false;lastP=null})}
+function sortView(){const q=SORTQ[sortI];return`<div class="wrap screen"><div class="center">${HATSVG}<p class="kick" style="margin-top:12px">Il Cappello ti fa qualche domanda · ${sortI+1} di ${SORTQ.length}</p><h2 style="margin-top:6px">${esc(q.q)}</h2></div>
+<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-a="sortAns" data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`}
+function hatView(){const l=HAT[hatI];const last=hatI===HAT.length-1;return`<div class="wrap screen center ${last?"":"think"}">${HATSVG}<div class="speech"><span class="${l[2]?"shout "+l[2]:""}">${esc(l[0])}</span></div>
+${last?`<div class="seal" style="margin-top:10px">${EAGLE}</div><p class="mute">Benvenuto nella torre più alta del castello, dove vivono le menti più brillanti.</p><p><button data-a="enter">Entra nella torre</button></p>`:`<p><button class="ghost small" data-a="hatNext">Avanti</button></p>`}</div>`}
+function homeView(){const t=today();const nd=t.startsWith(YEAR+"-12")?23-+t.slice(8):null;const sd=solvedDays();
+ const owed=P.pegni.filter(p=>!S.paid.includes(p.id)&&!p.paid);const prz=(P.prizes||[]).filter(x=>!x.used);
+ const tiles=[];for(let d=2;d<=22;d++){const r=P.days[d];const op=isOpen(d);const cls=r&&r.solved?"done":isClosed(d)?"gone":op?"open":"locked";
+  tiles.push(`<button class="tile ${cls}" data-a="tile" data-d="${d}" aria-label="${d} dicembre">${r&&r.solved?(DAYLET[d]?glyph(DAYLET[d]).replace("<svg",'<svg style="width:30px;height:30px"'):'<span style="font-size:22px">✦</span>'):""}<b>${d}</b>${cls==="locked"?LOCK:cls==="gone"?"<span>Chiusa</span>":`<span>${esc(SUBJ[d])}</span>`}</button>`)}
+ const fo=isOpen(23),fd=P.finale&&P.finale.done;
+ tiles.push(`<button class="tile final ${fd?"done":fo?"open":"locked"}" data-a="tile" data-d="23">${fo?"":LOCK}<div style="text-align:left"><b>23 · ${esc(SUBJ[23])}</b><br><span>${fd?"Indizio decifrato":fo?"L'ultimo indizio ti aspetta":"Si apre il giorno del tuo compleanno"}</span></div></button>`);
+ return`<header class="hero">${castle()}${EAGLE.replace("<svg",'<svg class="eagle"')}<div class="txt"><div class="kick">${esc(ME.nick)} · Torre di Corvonero · ${points()} punti</div>
+<h1>${nd>0?`Kevin, mancano ${nd} giorni`:nd===0?"Buon compleanno, Kevin":"Kevin a Hogwarts"}</h1>
+<div class="bar" aria-label="lezioni superate"><i style="width:${(sd.length/21*100).toFixed(1)}%"></i></div><div class="small mute">${sd.length} sfide su 21 vinte · la lezione di oggi si chiude e la prossima si apre tra ${untilMidnight()}</div></div></header>
+<div class="scarf" aria-hidden="true"></div><main class="wrap"><section class="sec"><h2>Le lezioni</h2><div class="grid">${tiles.join("")}</div></section>
+<section class="sec"><h2>Il biglietto del primo giorno</h2><p class="card" id="firstNote" style="font-size:19px;margin-top:10px">${esc(SCRATCH)}</p></section>
+<section class="sec"><h2>Il tuo grimorio</h2><p class="mute small">Le rune che hai conquistato. Il 23 ti serviranno tutte.</p><div class="runes">${sd.filter(d=>DAYLET[d]).length?sd.filter(d=>DAYLET[d]).sort((a,b)=>a-b).map(d=>`<div class="rune">${glyph(DAYLET[d])}= ${DAYLET[d]}</div>`).join(""):'<span class="mute">Ancora nessuna runa.</span>'}</div></section>
+${prz.length?`<section class="sec"><h2>Premi da riscattare</h2><p class="mute small">Vinti alla ruota, te li deve Arianna. Toccane uno quando vuoi riscattarlo.</p>${prz.map(x=>`<button class="pg" style="width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);border-radius:0;font-weight:400" data-a="useP" data-id="${esc(x.id)}"><span>🎁</span><span>${esc(x.text)} <span class="mute small">· lezione del ${esc(x.day)}</span></span></button>`).join("")}</section>`:""}${(P.free||0)>0?`<p class="card small">Hai ${P.free} jolly: ${P.free>1?"i prossimi aiuti sono gratis":"il prossimo aiuto è gratis"}.</p>`:""}
+${owed.length?`<section class="sec"><h2>Pegni da pagare</h2><p class="mute small">Il gufo non dimentica. Da saldare di persona.</p>${owed.map(p=>`<button class="pg" style="width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);border-radius:0;font-weight:400" data-a="payP" data-id="${esc(p.id)}"><span>🦉</span><span>${esc(p.text)} <span class="mute small">· lezione del ${esc(p.day)} · tocca quando l'hai pagato</span></span></button>`).join("")}</section>`:""}
+<p class="center small mute" style="padding-bottom:30px"><button class="link" data-a="logout">Esci</button></p></main>`}
+function lessonView(d){const L=LESSONS[d],r=dayRec(d);let body;
+ if(d===23)body=finaleView();
+ else if(!L)body=`<div class="card center"><p>Il professore sta ancora preparando questa lezione.</p><p class="mute">Ripassa più tardi, il gufo è in volo.</p></div>`;
+ else if(r.solved)body=`<div class="card center"><p>${r.surrender?"Ti sei arreso, ma la runa è tua.":`Sfida vinta ${r.hints?`con ${r.hints} aiut${r.hints>1?"i":"o"}`:"senza aiuti"}.`}</p>${DAYLET[d]?`<div class="runes" style="justify-content:center"><div class="rune">${glyph(DAYLET[d])}= ${DAYLET[d]}</div></div>`:`<p>Premio vinto: ${esc(S.premi[d]||DEF_PREMI[d]||"")}</p>`}<p><button data-a="owl" data-d="${d}">Rivedi la runa</button></p></div>`;
+ else body=`<p style="white-space:pre-line">${esc(L.intro)}</p><div id="game">${gameHTML(d,L)}</div><p class="mute" id="gmsg">${esc(msg)}</p>
+${(L.hints||[]).slice(0,r.hints).map((t,i)=>`<p class="card small">Aiuto ${i+1}. ${esc(t)}</p>`).join("")}
+<p class="row">${(L.hints||[]).length>r.hints?`<button class="ghost" data-a="hint" data-d="${d}">Chiedi aiuto al gufo (costa un pegno)</button>`:""}<button class="ghost" data-a="giveup" data-d="${d}">Mi arrendo</button></p>`;
+ return`<main class="wrap" style="padding-bottom:40px"><div class="top"><button class="ghost" data-a="back" aria-label="Torna alle lezioni">←</button><h2>${d===23?"23 dicembre":`Lezione del ${d}`}</h2></div><p class="kick">${esc(SUBJ[d])}${L&&L.t?" · "+esc(L.t):""}</p>${body}</main>`}
+function finaleView(){const known=new Set(solvedDays().map(d=>DAYLET[d]).filter(Boolean));const g=(P.finale&&P.finale.guesses)||{};
+ const gr=`<div class="parch center" style="margin-bottom:18px"><h2>Tanti auguri, Kevin</h2><p style="font-size:21px;margin-top:12px">${esc(GREET)}</p></div>`;
+ if(P.finale&&P.finale.done)return gr+`<div class="card center"><p class="kick">Indizio decifrato</p><p style="font-size:22px;margin-top:10px">${esc(FINAL)}</p></div>`;
+ const unk=LETTERS.filter(L=>!known.has(L));
+ return gr+`<p>L'indizio però è scritto in rune. Le lettere delle rune che hai conquistato sono già al loro posto. ${unk.length?`Ne mancano ${unk.length}, prova a indovinarle dal contesto.`:"Le hai tutte, leggilo e risolvi l'enigma."}</p>
+<div class="msg">${FINAL.split(" ").map(w=>`<div class="word">${[...w].map(c=>/[A-Z]/.test(c)?`<div class="ch">${glyph(c)}<i class="${known.has(c)?"":"q"}">${known.has(c)?c:esc(g[c]||"?")}</i></div>`:`<div class="ch"><i>${esc(c)}</i></div>`).join("")}</div>`).join("")}</div>
+${unk.length?`<form id="ff"><div class="unk">${unk.map(L=>`<label>${glyph(L)}<input maxlength="1" data-l="${L}" value="${esc(g[L]||"")}" aria-label="lettera per questa runa"></label>`).join("")}</div><button type="submit">Verifica</button></form>`:`<button data-a="finaleDone">Ho letto l'indizio</button>`}`}
+
+// ===== giochi
+function gameHTML(d,L){
+ if(L.type==="quiz")return`<form id="qf">${L.qs.map((q,i)=>`<fieldset class="card" style="margin:12px 0"><legend class="kick" style="padding:0 6px">${i+1}</legend><h3>${esc(q.q)}</h3><div class="opts">${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}</div></fieldset>`).join("")}<button type="submit">Consegna</button></form>`;
+ if(L.type==="enigma")return`<form id="ef" class="row" style="margin-top:14px"><input id="ans" autocomplete="off" placeholder="La tua risposta" style="flex:1 1 200px"><button type="submit">Prova</button></form>`;
+ if(L.type==="multi")return`<form id="mf">${L.items.map((it,i)=>`<div class="mi"><b>${it.p}</b><input data-i="${i}" autocomplete="off" placeholder="Titolo"></div>`).join("")}<button type="submit">Controlla</button></form>`;
+ if(L.type==="wordle")return`<div class="wd" id="wd"></div><div class="kb" id="kb"></div>`;
+ if(L.type==="swipe")return`<div id="sw"></div>`;
+ if(L.type==="maze")return`<div class="court" id="court" style="height:auto;aspect-ratio:${L.cols}/${L.rows};max-height:62vh;max-width:calc(62vh*${L.cols}/${L.rows});margin:0 auto"><canvas id="cv"></canvas></div><div class="pad"><button data-a="mz" data-k="0,-1" aria-label="su">▲</button><div><button data-a="mz" data-k="-1,0" aria-label="sinistra">◀</button><button data-a="mz" data-k="1,0" aria-label="destra">▶</button></div><button data-a="mz" data-k="0,1" aria-label="giù">▼</button></div><p class="center" id="hud"></p>`;
+ if(L.type==="lift")return`<div id="lf" class="center"></div>`;
+ if(L.type==="wall"||L.type==="ninja"||L.type==="car"||L.type==="firefly"||L.type==="pick"||L.type==="flappy"||L.type==="serve")return`<div class="court" id="court"><canvas id="cv"></canvas></div><p class="center" id="hud"></p>`;
+ if(L.type==="anagram")return`<div class="ana">${L.words.map((w,i)=>esc((x=>x===w.toUpperCase()?[...x].reverse().join(""):x)(shuffle(w.toUpperCase().split(""),i*7+3).join("")))).join("<span> </span>")}</div><form id="ef" class="row"><input id="ans" autocomplete="off" placeholder="La frase giusta" style="flex:1 1 200px"><button type="submit">Prova</button></form>`;
+ if(L.type==="who")return`<div id="who"></div>`;
+ if(L.type==="giallo")return`<ol class="card" style="padding-left:34px">${L.clues.map(c=>`<li style="margin:6px 0">${esc(c)}</li>`).join("")}</ol><h3 style="margin-top:16px">Chi è il colpevole?</h3><div class="opts">${L.suspects.map((x,i)=>`<button class="opt" data-a="acc" data-i="${i}">${esc(x)}</button>`).join("")}</div>`;
+ if(L.type==="tune")return`<div id="tn">${L.songs.map((g,i)=>`<fieldset class="card" style="margin:12px 0"><legend class="kick" style="padding:0 6px">Melodia ${i+1}</legend><p><button class="ghost" data-a="play" data-i="${i}">▶ Ascolta</button></p><div class="opts">${g.o.map((o,j)=>`<label class="opt"><input type="radio" name="t${i}" value="${j}"> ${esc(o)}</label>`).join("")}</div></fieldset>`).join("")}<button data-a="tuneOk">Consegna</button></div>`;
+ if(L.type==="match")return`<div class="mt" id="mt"></div>`;
+ if(L.type==="slide")return`<div class="sl" id="sl"></div><p class="center small mute" id="slm"></p>`;
+ if(L.type==="ball")return`<div class="court" id="court"><canvas id="cv"></canvas></div><p class="center"><b id="bc">0</b> palleggi · record <b id="br">0</b></p>`;
+ if(L.type==="simon")return`<div class="sim">${[["#7ec8e3","Lumos"],["#e36b6b","Incendio"],["#8fd18f","Herbivicus"],["#e8c55a","Accio"]].map((c,i)=>`<button data-a="sim" data-i="${i}" style="background:${c[0]};color:${c[0]}"><span style="color:#0a1330;font-weight:700">${c[1]}</span></button>`).join("")}</div><p class="center"><button data-a="simStart" id="sst">Inizia il duello</button></p>`;
+ if(L.type==="memory")return`<div class="mem" id="mem"></div><p class="center mute small" id="mm"></p>`;
+ if(L.type==="lock")return`<ol class="small">${L.clues.map(c=>`<li>${esc(c)}</li>`).join("")}</ol><div class="lk">${[0,1,2,3].map(i=>`<div><button data-a="lk" data-i="${i}" data-s="1" aria-label="su">▲</button><b id="lk${i}">0</b><button data-a="lk" data-i="${i}" data-s="-1" aria-label="giù">▼</button></div>`).join("")}</div><p class="center"><button data-a="lkTry">Apri il lucchetto</button></p>`;
+ if(L.type==="order")return`<div class="ord" id="ord"></div><p class="row"><button data-a="ordReset" class="ghost">Ricomincia</button></p>`;
+ return""}
+let timers=[];function stopGames(){timers.forEach(clearTimeout);timers=[];if(G.raf)cancelAnimationFrame(G.raf);G={}}
+function startGame(d){const L=LESSONS[d];if(!L||dayRec(d).solved)return;G={d};
+ if(L.type==="wordle"){G.ans=atob(L.w).split("").reverse().join("");G.n=G.ans.length;G.rows=(dayRec(d).wordle||[]).slice();G.cur="";drawWordle()}
+ if(L.type==="memory"){const ic=shuffle([...L.icons,...L.icons]);G.cards=ic.map(x=>({x,up:false,ok:false}));G.open=[];G.moves=0;drawMem()}
+ if(L.type==="order"){G.pick=[];G.items=shuffle(L.items);drawOrd()}
+ if(L.type==="ball")ballGame(L);
+ if(L.type==="simon"){G.seq=[];G.pos=0;G.busy=true}
+ if(L.type==="lock")G.code=[0,0,0,0];
+ if(L.type==="who"){G.ci=0;G.shown=1;G.used=0;drawWho()}
+ if(L.type==="match"){G.l=shuffle(L.pairs.map(p=>p[0]));G.r=shuffle(L.pairs.map(p=>p[1]));G.ok=[];G.sel=null;drawMatch()}
+ if(L.type==="wall")wallGame(L);if(L.type==="firefly")fireflyGame(L);if(L.type==="flappy")flappyGame(L);if(L.type==="serve")serveGame(L);if(L.type==="maze")mazeGame(L);if(L.type==="pick")pickGame(L);if(L.type==="swipe")swipeStart(L);if(L.type==="lift")liftStart(L);if(L.type==="ninja")ninjaGame(L);if(L.type==="car")carGame(L);
+ if(L.type==="slide"){G.t=[0,1,2,3,4,5,6,7,8];let e=8;const r=rng(Date.now()%9999);for(let k=0;k<160;k++){const nb=[e-3,e+3,e%3?e-1:-1,e%3<2?e+1:-1].filter(x=>x>=0&&x<9);const n=nb[Math.floor(r()*nb.length)];[G.t[e],G.t[n]]=[G.t[n],G.t[e]];e=n}G.moves=0;drawSlide()}}
+function fail(d,detail){const r=dayRec(d);r.attempts++;if(detail){r.wrong.push(String(detail).slice(0,60));r.wrong=r.wrong.slice(-20)}log("tentativo",d,detail);save()}
+function setMsg(t){msg=t;const e=$("#gmsg");if(e)e.textContent=t}
+// wordle
+function drawWordle(){const rows=[...G.rows];if(rows.length<6)rows.push(G.cur);while(rows.length<6)rows.push("");
+ $("#wd").style.maxWidth=(66*G.n)+"px";$("#wd").innerHTML=rows.map((w,ri)=>`<div style="grid-template-columns:repeat(${G.n},1fr)">${[...Array(G.n).keys()].map(i=>{const c=w[i]||"";const done=ri<G.rows.length;return`<span class="${done?"c"+score(w)[i]:""}">${esc(c)}</span>`}).join("")}</div>`).join("");
+ const st={};G.rows.forEach(w=>score(w).forEach((s,i)=>{st[w[i]]=Math.max(st[w[i]]??-1,s)}));
+ $("#kb").innerHTML=["QWERTYUIOP","ASDFGHJKL","⌫ZXCVBNM↵"].map(r=>`<div>${[...r].map(k=>`<button data-a="key" data-k="${k}" class="${k==="⌫"||k==="↵"?"w":""} ${st[k]!=null?"c"+st[k]:""}">${k==="↵"?"Invio":k}</button>`).join("")}</div>`).join("")}
+function score(w){const n=G.n,a=G.ans.split(""),r=Array(n).fill(0),used=[];for(let i=0;i<n;i++)if(w[i]===a[i]){r[i]=2;used[i]=1}for(let i=0;i<n;i++)if(r[i]!==2){const j=a.findIndex((c,k)=>c===w[i]&&!used[k]&&w[k]!==a[k]);if(j>=0){r[i]=1;used[j]=1}}return r}
+function key(k){if(G.rows.length>=6&&!G.solved)return;if(k==="⌫")G.cur=G.cur.slice(0,-1);else if(k==="↵"){if(G.cur.length<G.n){setMsg(`Servono ${G.n} lettere.`);return}const w=G.cur;G.rows.push(w);G.cur="";const r=dayRec(G.d);r.wordle=G.rows.slice();
+  if(w===G.ans){drawWordle();setTimeout(()=>solve(G.d,w),600);return}fail(G.d,w);if(G.rows.length>=6){setMsg(`Niente da fare questa volta. Il professore ti concede un altro tentativo.`);r.wordle=[];save();const d=G.d;timers.push(setTimeout(()=>{if(V.d===d)render()},2500))}}
+ else if(G.cur.length<G.n)G.cur+=k;drawWordle()}
+// memory
+function drawMem(){$("#mem").innerHTML=G.cards.map((c,i)=>`<button data-a="mem" data-i="${i}" class="${c.ok?"ok":c.up?"up":""}" aria-label="carta">${c.up||c.ok?c.x:""}</button>`).join("");$("#mm").textContent=LESSONS[G.d].maxMoves?`Mosse ${G.moves} di ${LESSONS[G.d].maxMoves}`:`Mosse ${G.moves}`}
+function memTap(i){const c=G.cards[i];if(c.up||c.ok||G.open.length>=2||G.lost)return;c.up=true;G.open.push(i);if(G.open.length===2){G.moves++;const[a,b]=G.open.map(j=>G.cards[j]);if(a.x===b.x){a.ok=b.ok=true;G.open=[];if(G.cards.every(x=>x.ok)){drawMem();setTimeout(()=>solve(G.d,`${G.moves} mosse`),500);return}}else{const mx=LESSONS[G.d].maxMoves;if(mx&&G.moves>=mx){G.lost=true;fail(G.d,`finite le mosse, ${G.cards.filter(x=>x.ok).length/2} coppie`);setMsg("Mosse finite! Le creature sono scappate di nuovo.");timers.push(setTimeout(()=>{const L=LESSONS[G.d];const ic=shuffle([...L.icons,...L.icons]);G.cards=ic.map(x=>({x,up:false,ok:false}));G.open=[];G.moves=0;G.lost=false;drawMem()},1500))}else timers.push(setTimeout(()=>{a.up=b.up=false;G.open=[];drawMem()},800))}}drawMem()}
+// ordine
+function drawOrd(){$("#ord").innerHTML=G.items.map(t=>{const k=G.pick.indexOf(t);return`<button data-a="ord" data-t="${esc(t)}" class="${k>=0?"pk":""}">${k>=0?`<b>${k+1}.</b> `:""}${esc(t)}</button>`}).join("")}
+function ordTap(t){if(G.pick.includes(t))return;G.pick.push(t);drawOrd();if(G.pick.length===G.items.length){const L=LESSONS[G.d];if(H(G.pick.join("|"))===L.a)setTimeout(()=>solve(G.d,G.pick.join(" > ")),400);else{fail(G.d,G.pick.join(" > "));setMsg("Non è l'ordine giusto. Ricomincia.");G.pick=[];timers.push(setTimeout(drawOrd,700))}}}
+// simon
+const tones=[392,330,262,523];let ac;function beep(i){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=tones[i];o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.35)}catch(e){}}
+function flash(i){const b=document.querySelectorAll(".sim button")[i];if(!b)return;b.classList.add("lit");beep(i);timers.push(setTimeout(()=>b.classList.remove("lit"),380))}
+function simPlay(){G.busy=true;G.pos=0;setMsg(`Turno ${G.seq.length} di ${LESSONS[G.d].len}. Guarda bene…`);G.seq.forEach((x,k)=>timers.push(setTimeout(()=>flash(x),600+k*650)));timers.push(setTimeout(()=>{G.busy=false;setMsg(`Turno ${G.seq.length} di ${LESSONS[G.d].len}. Tocca a te.`)},600+G.seq.length*650))}
+function simTap(i){if(G.busy||!G.seq.length)return;flash(i);if(i!==G.seq[G.pos]){fail(G.d,`arrivato a ${G.seq.length-1}`);G.seq=[];G.busy=true;setMsg("Incantesimo sbagliato! Il duello ricomincia.");const s=$("#sst");if(s){s.style.display="";s.textContent="Riprova"}return}
+ G.pos++;if(G.pos===G.seq.length){if(G.seq.length>=LESSONS[G.d].len){G.busy=true;setTimeout(()=>solve(G.d,"duello vinto"),500);return}G.seq.push(Math.floor(Math.random()*4));G.busy=true;timers.push(setTimeout(simPlay,700))}}
+// palleggi
+function ballGame(L){const cv=$("#cv"),box=$("#court");const dpr=Math.min(2,window.devicePixelRatio||1);let W,Hh;function size(){W=box.clientWidth;Hh=box.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr;cv.getContext("2d").setTransform(dpr,0,0,dpr,0,0)}size();
+ const ctx=cv.getContext("2d");const R=Math.max(26,Math.min(W,Hh)*.075);let b={x:W/2,y:Hh*.3,vx:0,vy:0},on=false,count=0,best=dayRec(G.d).best||0,last=performance.now();$("#br").textContent=best;
+ function draw(){ctx.clearRect(0,0,W,Hh);const g=ctx.createLinearGradient(0,0,0,Hh);g.addColorStop(0,"#1b3a7a");g.addColorStop(.75,"#f0b46a");ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);ctx.fillStyle="#e8cf99";ctx.fillRect(0,Hh-60,W,60);
+  ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W*.12,Hh-60);ctx.lineTo(W*.12,Hh*.45);ctx.moveTo(W*.88,Hh-60);ctx.lineTo(W*.88,Hh*.45);ctx.stroke();ctx.fillStyle="rgba(255,255,255,.25)";for(let x=W*.12;x<W*.88;x+=10)ctx.fillRect(x,Hh*.45,1,40);ctx.fillStyle="rgba(255,255,255,.85)";ctx.fillRect(W*.12,Hh*.45,W*.76,4);
+  ctx.fillStyle="rgba(0,0,0,.2)";ctx.beginPath();ctx.ellipse(b.x,Hh-46,R*.9,R*.25,0,0,7);ctx.fill();
+  ctx.save();ctx.translate(b.x,b.y);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();ctx.strokeStyle="#2a5ab8";ctx.lineWidth=R*.18;ctx.beginPath();ctx.arc(0,0,R*.82,-.6,1.4);ctx.stroke();ctx.strokeStyle="#e8b923";ctx.beginPath();ctx.arc(0,0,R*.82,1.6,3.6);ctx.stroke();ctx.restore();
+  if(!on){ctx.fillStyle="#fff";ctx.font="600 20px 'EB Garamond',serif";ctx.textAlign="center";ctx.fillText(count?"Caduta! Tocca la palla per ripartire":"Tocca la palla per iniziare",W/2,Hh*.62)}}
+ function step(t){const dt=Math.min(.033,(t-last)/1000);last=t;if(on){b.vy+=Hh*1.25*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<R){b.x=R;b.vx=Math.abs(b.vx)}if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx)}if(b.y<R){b.y=R;b.vy=Math.abs(b.vy)*.8}if(b.y>Hh-60-R){on=false;b.y=Hh-60-R;fail(G.d,`${count} palleggi`);}}draw();G.raf=requestAnimationFrame(step)}
+ function tap(e){e.preventDefault();const rc=cv.getBoundingClientRect();const x=e.clientX-rc.left,y=e.clientY-rc.top;if(Math.hypot(x-b.x,y-b.y)>R*1.9)return;if(!on){on=true;count=0;b.y=Math.min(b.y,Hh*.5)}
+  count++;const lvl=Math.min(1,count/30);b.vy=-Hh*(.95+lvl*.25);b.vx=(Math.random()-.5)*W*(.4+lvl*.9);$("#bc").textContent=count;if(count>best){best=count;$("#br").textContent=best;dayRec(G.d).best=best}if(count>=L.goal){on=false;cancelAnimationFrame(G.raf);setTimeout(()=>solve(G.d,`${count} palleggi`),300)}}
+ cv.addEventListener("pointerdown",tap);G.raf=requestAnimationFrame(step)}
+
+// tela comune
+function canvas(){const cv=$("#cv"),box=$("#court");const dpr=Math.min(2,devicePixelRatio||1);const W=box.clientWidth,Hh=box.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr;const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return{cv,ctx,W,Hh}}
+function hud(t){const e=$("#hud");if(e)e.innerHTML=t}
+function txt(ctx,t,x,y,sz){ctx.fillStyle="#fff";ctx.font=`600 ${sz||20}px 'EB Garamond',serif`;ctx.textAlign="center";ctx.fillText(t,x,y)}
+// tennis contro il muro
+function wallGame(L){const{cv,ctx,W,Hh}=canvas();const R=9,pw=Math.max(80,W*.26),py=Hh-46;let px=W/2,b,on=false,hits=0,best=dayRec(G.d).best||0,last=performance.now();
+ function reset(){b={x:W/2,y:Hh*.45,vx:0,vy:0}}reset();
+ function draw(){ctx.fillStyle="#2f6b3a";ctx.fillRect(0,0,W,Hh);ctx.fillStyle="#8a7a66";ctx.fillRect(0,0,W,70);ctx.fillStyle="#6f6152";for(let y=0;y<70;y+=14)for(let x=(y/14%2)*20;x<W;x+=40)ctx.fillRect(x,y,38,12);
+  ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=2;ctx.strokeRect(10,70,W-20,Hh-80);ctx.beginPath();ctx.moveTo(W/2,Hh*.55);ctx.lineTo(W/2,Hh-10);ctx.moveTo(10,Hh*.55);ctx.lineTo(W-10,Hh*.55);ctx.stroke();
+  ctx.fillStyle="#dff24a";ctx.beginPath();ctx.arc(b.x,b.y,R,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(b.x-4,b.y,R*.8,-1,1);ctx.stroke();
+  ctx.fillStyle="#1d2b5a";ctx.fillRect(px-pw/2,py,pw,10);ctx.fillStyle="#c89b5a";ctx.fillRect(px-6,py+10,12,22);
+  if(!on)txt(ctx,hits?"Persa! Tocca per servire di nuovo":"Tocca per servire",W/2,Hh*.4)}
+ function step(t){const dt=Math.min(.033,(t-last)/1000);last=t;if(on){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<10+R){b.x=10+R;b.vx=Math.abs(b.vx)}if(b.x>W-10-R){b.x=W-10-R;b.vx=-Math.abs(b.vx)}if(b.y<70+R){b.y=70+R;b.vy=Math.abs(b.vy)}
+  if(b.vy>0&&b.y+R>=py&&b.y<py+14&&Math.abs(b.x-px)<pw/2+R){b.y=py-R;hits++;const sp=Hh*(.7+Math.min(hits,25)*.035);const off=(b.x-px)/(pw/2);b.vx=off*W*.9;b.vy=-sp;if(hits>best){best=hits;dayRec(G.d).best=best}hud(`<b>${hits}</b> colpi · record <b>${best}</b>`);if(hits>=L.goal){on=false;setTimeout(()=>solve(G.d,`${hits} colpi`),300)}}
+  if(b.y>Hh+R){on=false;fail(G.d,`${hits} colpi`);reset()}}draw();G.raf=requestAnimationFrame(step)}
+ const mv=e=>{const rc=cv.getBoundingClientRect();px=Math.max(pw/2,Math.min(W-pw/2,e.clientX-rc.left))};
+ cv.addEventListener("pointermove",mv);cv.addEventListener("pointerdown",e=>{mv(e);if(!on){on=true;hits=0;b.vx=(Math.random()-.5)*W*.6;b.vy=-Hh*.7;hud(`<b>0</b> colpi · record <b>${best}</b>`)}});
+ hud(`<b>0</b> colpi · record <b>${best}</b>`);G.raf=requestAnimationFrame(step)}
+// taglia gli ingredienti
+function ninjaGame(L){const{cv,ctx,W,Hh}=canvas();const ING=["🍄","🌿","🐸","🦎","🪶","🍎","🥕","🧄","🌶️","🫐"];let items=[],bits=[],trail=[],cut=0,lives=3,on=false,next=0,last=performance.now(),down=false;
+ function spawn(){const bomb=Math.random()<.18;const x=W*.15+Math.random()*W*.7;items.push({x,y:Hh+30,vx:(W/2-x)*.6*Math.random(),vy:-Hh*(1.05+Math.random()*.3),e:bomb?"💿":ING[Math.floor(Math.random()*ING.length)],bomb,r:26,rot:0,vr:(Math.random()-.5)*4})}
+ function draw(){const g=ctx.createLinearGradient(0,0,0,Hh);g.addColorStop(0,"#1b2a52");g.addColorStop(1,"#3a2a1a");ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);
+  ctx.textAlign="center";ctx.textBaseline="middle";items.forEach(it=>{ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.rot);ctx.font="44px serif";ctx.fillText(it.e,0,0);if(it.bomb){ctx.font="700 11px sans-serif";ctx.fillStyle="#ff6b6b";ctx.fillText("ULTIMO",0,30)}ctx.restore()});
+  bits.forEach(p=>{ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fill()});ctx.globalAlpha=1;
+  if(trail.length>1){ctx.strokeStyle="rgba(236,201,143,.9)";ctx.lineWidth=4;ctx.lineCap="round";ctx.beginPath();trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()}
+  ctx.textBaseline="alphabetic";if(!on)txt(ctx,cut?"Ricomincia, tocca per partire":"Tocca per iniziare",W/2,Hh*.45)}
+ function step(t){const dt=Math.min(.033,(t-last)/1000);last=t;if(on){next-=dt;if(next<=0){spawn();if(Math.random()<.35)spawn();next=.7+Math.random()*.5}
+  items.forEach(it=>{it.vy+=Hh*1.1*dt;it.x+=it.vx*dt;it.y+=it.vy*dt;it.rot+=it.vr*dt});items=items.filter(it=>it.y<Hh+60||it.vy<0)}
+  bits.forEach(p=>{p.vy+=600*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*1.5});bits=bits.filter(p=>p.l>0);const now=performance.now();trail=trail.filter(p=>now-p.t<160);draw();G.raf=requestAnimationFrame(step)}
+ function slice(x,y){items.forEach(it=>{if(!it.dead&&Math.hypot(it.x-x,it.y-y)<it.r+6){it.dead=true;for(let k=0;k<10;k++)bits.push({x:it.x,y:it.y,vx:(Math.random()-.5)*300,vy:-Math.random()*300,l:1,c:it.bomb?"#ff6b6b":"#9be37a"});
+  if(it.bomb){lives--;navigator.vibrate&&navigator.vibrate(120);if(lives<=0){on=false;fail(G.d,`${cut} tagliati`);items=[]}}else{cut++;if(cut>=L.goal){on=false;items=[];setTimeout(()=>solve(G.d,`${cut} ingredienti`),400)}}
+  hud(`<b>${cut}</b> di ${L.goal} · vite ${"❤".repeat(Math.max(0,lives))}`)}});items=items.filter(it=>!it.dead)}
+ const pos=e=>{const rc=cv.getBoundingClientRect();return{x:e.clientX-rc.left,y:e.clientY-rc.top,t:performance.now()}};
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();down=true;if(!on){on=true;cut=0;lives=3;items=[];next=.3;hud(`<b>0</b> di ${L.goal} · vite ❤❤❤`)}const p=pos(e);trail=[p];slice(p.x,p.y)});
+ cv.addEventListener("pointermove",e=>{if(!down||!on)return;const p=pos(e),q=trail[trail.length-1]||p;trail.push(p);const n=Math.ceil(Math.hypot(p.x-q.x,p.y-q.y)/12);for(let k=1;k<=n;k++)slice(q.x+(p.x-q.x)*k/n,q.y+(p.y-q.y)*k/n)});
+ addEventListener("pointerup",()=>down=false);hud(`<b>0</b> di ${L.goal} · vite ❤❤❤`);G.raf=requestAnimationFrame(step)}
+// fuga in macchina
+function carGame(L){const{cv,ctx,W,Hh}=canvas();const RW=Math.min(W*.62,260),cy=Hh-90;let on=false,dist=0,time=0,cx=W/2,tx=W/2,cops=[],last=performance.now(),crashes=0;
+ const roadX=d=>W/2+Math.sin(d/260)*W*.17+Math.sin(d/97)*W*.06;
+ function car(x,y,col,cop){ctx.save();ctx.translate(x,y);ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(-15,-26,30,52,8);ctx.fill();ctx.fillStyle="rgba(180,220,255,.85)";ctx.fillRect(-11,-16,22,10);ctx.fillRect(-11,10,22,7);if(cop){ctx.fillStyle=Math.floor(time*6)%2?"#ff3b3b":"#3b7bff";ctx.fillRect(-10,-3,20,6)}ctx.restore()}
+ function draw(){ctx.fillStyle="#3d6b35";ctx.fillRect(0,0,W,Hh);for(let y=0;y<Hh;y+=6){const d=dist+(cy-y);const x=roadX(d);ctx.fillStyle="#3a3a40";ctx.fillRect(x-RW/2,y,RW,6);ctx.fillStyle="#ddd";ctx.fillRect(x-RW/2,y,4,6);ctx.fillRect(x+RW/2-4,y,4,6);if(Math.floor(d/30)%2)ctx.fillStyle="#f4d35e",ctx.fillRect(x-2,y,4,6)}
+  cops.forEach(c=>car(roadX(c.d)+c.o*RW,cy-(c.d-dist),"#f2f2f2",true));car(cx,cy,"#d1453b");
+  ctx.fillStyle="#f4d35e";ctx.font="18px serif";ctx.textAlign="left";ctx.fillText("★".repeat(Math.min(5,1+Math.floor(time/6))),12,26);if(!on)txt(ctx,crashes?"Ti hanno preso! Tocca per ripartire":"Tocca e trascina per guidare",W/2,Hh*.4)}
+ function step(t){const dt=Math.min(.033,(t-last)/1000);last=t;if(on){time+=dt;const sp=Hh*(.55+time*.02);dist+=sp*dt;cx+=(tx-cx)*Math.min(1,dt*10);
+  if(Math.random()<dt*(.8+time*.05))cops.push({d:dist+Hh,o:(Math.random()-.5)*.6,v:Hh*.12});cops.forEach(c=>c.d+=c.v*dt);cops=cops.filter(c=>c.d>dist-60);
+  const rx=roadX(dist);let hit=Math.abs(cx-rx)>RW/2-12;cops.forEach(c=>{const x=roadX(c.d)+c.o*RW,y=cy-(c.d-dist);if(Math.abs(x-cx)<28&&Math.abs(y-cy)<50)hit=true});
+  if(hit){on=false;crashes++;navigator.vibrate&&navigator.vibrate(150);fail(G.d,`preso dopo ${Math.floor(time)} s`)}
+  else{const left=Math.max(0,L.secs-time);hud(`Resisti ancora <b>${Math.ceil(left)}</b> secondi`);if(left<=0){on=false;setTimeout(()=>solve(G.d,"fuga riuscita"),300)}}}draw();G.raf=requestAnimationFrame(step)}
+ const mv=e=>{const rc=cv.getBoundingClientRect();tx=e.clientX-rc.left};
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();mv(e);if(!on){on=true;time=0;dist=0;cops=[];cx=tx=roadX(0)}});cv.addEventListener("pointermove",mv);
+ hud(`Resisti per <b>${L.secs}</b> secondi`);G.raf=requestAnimationFrame(step)}
+// chi è
+function drawWho(){const L=LESSONS[G.d],ch=L.chars[G.ci];$("#who").innerHTML=`<div class="card" style="margin-top:14px"><p class="kick">Personaggio ${G.ci+1} di ${L.chars.length}</p><ol style="padding-left:22px">${ch.c.slice(0,G.shown).map(c=>`<li style="margin:6px 0">${esc(c)}</li>`).join("")}</ol>
+<form id="wf" class="row"><input id="wans" autocomplete="off" placeholder="Chi è?" style="flex:1 1 180px"><button type="submit">Indovina</button></form>${G.shown<ch.c.length?`<p><button class="ghost" data-a="whoMore">Un altro indizio (${ch.c.length-G.shown} rimast${ch.c.length-G.shown>1?"i":"o"})</button></p>`:""}</div>`}
+function whoTry(v){const L=LESSONS[G.d],ch=L.chars[G.ci];if(ch.a.includes(H(v))){G.used+=G.shown;setMsg("");if(G.ci<L.chars.length-1){G.ci++;G.shown=1;toast("Giusto!");drawWho()}else solve(G.d,`${G.used} indizi usati`)}else{fail(G.d,v);setMsg("No, non è lui. O lei.")}}
+// abbinamenti
+function drawMatch(){$("#mt").innerHTML=`<div>${G.l.map(t=>`<button data-a="mtL" data-t="${esc(t)}" class="${G.ok.includes(t)?"ok":G.sel===t?"pk":""}">${esc(t)}</button>`).join("")}</div><div>${G.r.map(t=>{const done=LESSONS[G.d].pairs.some(p=>p[1]===t&&G.ok.includes(p[0]));return`<button data-a="mtR" data-t="${esc(t)}" class="${done?"ok":""}">${esc(t)}</button>`}).join("")}</div>`}
+function mtR(t){if(!G.sel){setMsg("Tocca prima una persona.");return}const L=LESSONS[G.d];if(L.pairs.some(p=>p[0]===G.sel&&p[1]===t)){G.ok.push(G.sel);G.sel=null;setMsg("");if(G.ok.length===L.pairs.length){drawMatch();setTimeout(()=>solve(G.d,"tutti abbinati"),500);return}}else{fail(G.d,`${G.sel} = ${t}`);setMsg("No, non è quello.");G.sel=null}drawMatch()}
+// puzzle scorrevole
+function drawSlide(){const L=LESSONS[G.d];$("#sl").innerHTML=G.t.map((v,i)=>v===8&&!G.done?`<button class="e" aria-label="vuoto" data-a="sl" data-i="${i}"></button>`:`<button data-a="sl" data-i="${i}" aria-label="pezzo" style="background-image:url('${L.img}'),url('${castleURL()}');background-position:${(v%3)*50}% ${Math.floor(v/3)*50}%"></button>`).join("");$("#slm").textContent=`Mosse ${G.moves}`}
+let _cu;function castleURL(){return _cu||(_cu="data:image/svg+xml,"+encodeURIComponent(castle().replace('preserveAspectRatio="xMidYMax slice" viewBox="0 0 800 300"','xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="250 0 400 300" style="background:#12214a"')))}
+function slTap(i){const e=G.t.indexOf(8);const ok=(Math.abs(i-e)===3)||(Math.abs(i-e)===1&&Math.floor(i/3)===Math.floor(e/3));if(!ok)return;[G.t[e],G.t[i]]=[G.t[i],G.t[e]];G.moves++;if(G.t.every((v,k)=>v===k)){G.done=true;drawSlide();setTimeout(()=>solve(G.d,`${G.moves} mosse`),700);return}drawSlide()}
+// lucciola dorata
+function fireflyGame(L){const{cv,ctx,W,Hh}=canvas();let f={x:W/2,y:Hh/2,vx:120,vy:90},on=false,hits=0,t=0,last=performance.now(),trail=[],turn=0;
+ function draw(){const g=ctx.createRadialGradient(W/2,Hh,0,W/2,Hh,Hh);g.addColorStop(0,"#1b3a7a");g.addColorStop(1,"#070d24");ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);
+  trail.forEach((p,i)=>{ctx.fillStyle=`rgba(236,201,143,${i/trail.length*.35})`;ctx.beginPath();ctx.arc(p.x,p.y,6*i/trail.length,0,7);ctx.fill()});
+  const gl=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,34);gl.addColorStop(0,"rgba(255,230,150,1)");gl.addColorStop(.3,"rgba(236,190,100,.7)");gl.addColorStop(1,"rgba(236,190,100,0)");ctx.fillStyle=gl;ctx.beginPath();ctx.arc(f.x,f.y,34,0,7);ctx.fill();
+  ctx.fillStyle="#fff7d6";ctx.beginPath();ctx.arc(f.x,f.y,7,0,7);ctx.fill();const fl=Math.sin(performance.now()/40)*6;ctx.fillStyle="rgba(255,255,255,.6)";ctx.beginPath();ctx.ellipse(f.x-9,f.y-4,8,3+fl/3,-.5,0,7);ctx.ellipse(f.x+9,f.y-4,8,3-fl/3,.5,0,7);ctx.fill();
+  if(!on)txt(ctx,hits?"Scappata! Tocca per riprovare":"Tocca per iniziare",W/2,Hh*.85)}
+ function step(now){const dt=Math.min(.033,(now-last)/1000);last=now;if(on){t+=dt;turn-=dt;const sp=1+hits*.12;if(turn<=0){const a=Math.random()*Math.PI*2,v=(160+Math.random()*120)*sp;f.vx=Math.cos(a)*v;f.vy=Math.sin(a)*v;turn=.4+Math.random()*.8}
+  f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.x<20||f.x>W-20){f.vx*=-1;f.x=Math.max(20,Math.min(W-20,f.x))}if(f.y<20||f.y>Hh-20){f.vy*=-1;f.y=Math.max(20,Math.min(Hh-20,f.y))}
+  trail.push({x:f.x,y:f.y});if(trail.length>14)trail.shift();const left=Math.max(0,L.secs-t);hud(`<b>${hits}</b> di ${L.goal} · ${Math.ceil(left)} secondi`);if(left<=0){on=false;fail(G.d,`${hits} prese`)}}draw();G.raf=requestAnimationFrame(step)}
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;if(!on){on=true;hits=0;t=0;return}
+  if(Math.hypot(x-f.x,y-f.y)<40){hits++;navigator.vibrate&&navigator.vibrate(30);turn=0;if(hits>=L.goal){on=false;cancelAnimationFrame(G.raf);setTimeout(()=>solve(G.d,`${hits} in ${Math.round(t)} s`),300)}}});
+ hud(`<b>0</b> di ${L.goal} · ${L.secs} secondi`);G.raf=requestAnimationFrame(step)}
+// colpo alla Gringott (scassinare)
+function pickGame(L){const{cv,ctx,W,Hh}=canvas();const R=Math.min(W,Hh)*.34,cx=W/2,cy=Hh*.5;let lock=0,ang=-Math.PI/2,on=true,flash=0,z=newZone(),last=performance.now(),alarm=0;
+ function newZone(){const s=Math.random()*Math.PI*2,w=Math.max(.32,.75-lock*.09);return{s,e:s+w}}
+ function inZone(a){const n=x=>((x%(2*Math.PI))+2*Math.PI)%(2*Math.PI);const A=n(a),S=n(z.s),E=n(z.e);return S<E?A>=S&&A<=E:A>=S||A<=E}
+ function draw(){ctx.fillStyle=alarm>0?`rgb(${80+alarm*120},20,30)`:"#0b1430";ctx.fillRect(0,0,W,Hh);
+  ctx.strokeStyle="#3a4f8a";ctx.lineWidth=18;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();ctx.strokeStyle="#e3bc7e";ctx.beginPath();ctx.arc(cx,cy,R,z.s,z.e);ctx.stroke();
+  ctx.fillStyle="#14255a";ctx.beginPath();ctx.arc(cx,cy,R-16,0,7);ctx.fill();ctx.strokeStyle="#b8864b";ctx.lineWidth=3;ctx.stroke();
+  for(let i=0;i<L.locks;i++){ctx.fillStyle=i<lock?"#5fb07a":"#3a4f8a";ctx.beginPath();ctx.arc(cx-(L.locks-1)*14+i*28,cy,9,0,7);ctx.fill()}
+  ctx.strokeStyle="#f4e7c9";ctx.lineWidth=5;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(cx+Math.cos(ang)*(R-40),cy+Math.sin(ang)*(R-40));ctx.lineTo(cx+Math.cos(ang)*(R+12),cy+Math.sin(ang)*(R+12));ctx.stroke();
+  txt(ctx,on?`Serratura ${lock+1} di ${L.locks}`:"",cx,cy+R+46,18);if(alarm>0)txt(ctx,"ALLARME! Si ricomincia",cx,cy-R-30,20)}
+ function step(now){const dt=Math.min(.033,(now-last)/1000);last=now;if(on)ang+=dt*(1.6+lock*.55);alarm=Math.max(0,alarm-dt);draw();G.raf=requestAnimationFrame(step)}
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();if(!on)return;if(inZone(ang)){lock++;navigator.vibrate&&navigator.vibrate(40);beep(3);if(lock>=L.locks){on=false;hud("Il caveau è aperto!");setTimeout(()=>solve(G.d,"colpo riuscito"),600);return}z=newZone();hud(`Serrature aperte ${lock} di ${L.locks}`)}
+  else{fail(G.d,`allarme alla serratura ${lock+1}`);navigator.vibrate&&navigator.vibrate([80,60,80]);alarm=1;lock=0;z=newZone();hud("Allarme! Si riparte dalla prima serratura")}});
+ hud(`Serrature aperte 0 di ${L.locks}`);G.raf=requestAnimationFrame(step)}
+// psicologo o mago, a carte
+function swipeStart(L){G.cards=shuffle(L.cards);G.i=0;G.ok=0;G.wrong=[];G.on=false;$("#sw").innerHTML=`<div class="center"><button data-a="swGo">Inizia</button></div>`}
+function swDraw(){const c=G.cards[G.i];$("#sw").innerHTML=`<p class="center kick">Carta ${G.i+1} di ${G.cards.length} · giuste ${G.ok}</p><div class="swt"><i id="swti" style="width:100%"></i></div><div class="swc"><div class="cd" id="cd"></div></div><div class="row" style="justify-content:space-between;max-width:340px;margin:0 auto"><button data-a="swA" data-k="0">← Psicologia</button><button data-a="swA" data-k="1">Incantesimo →</button></div>`;$("#cd").textContent=c[0];
+ const cd=$("#cd");let x0=null;cd.addEventListener("pointerdown",e=>{x0=e.clientX;cd.setPointerCapture(e.pointerId)});cd.addEventListener("pointermove",e=>{if(x0!=null)cd.style.transform=`translateX(${e.clientX-x0}px) rotate(${(e.clientX-x0)/18}deg)`});cd.addEventListener("pointerup",e=>{const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>70)swAns(dx>0?1:0);else cd.style.transform=""});
+ const t0=performance.now(),secs=LESSONS[G.d].secs;clearInterval(G.tm);G.tm=setInterval(()=>{const p=1-(performance.now()-t0)/(secs*1000);const e=$("#swti");if(e)e.style.width=Math.max(0,p*100)+"%";if(p<=0){clearInterval(G.tm);swAns(-1)}},50);timers.push(G.tm)}
+function swAns(k){clearInterval(G.tm);const c=G.cards[G.i];const right=k===c[1];if(right)G.ok++;else G.wrong.push(c[0]+(k<0?" (tempo)":""));const cd=$("#cd");if(cd){cd.style.transform=`translateX(${k===1?300:-300}px) rotate(${k===1?20:-20}deg)`;cd.style.opacity=0}
+ G.i++;setTimeout(()=>{if(G.i<G.cards.length)swDraw();else{const L=LESSONS[G.d];if(G.ok>=L.pass)solve(G.d,`${G.ok}/${G.cards.length}`);else{fail(G.d,`${G.ok}/${G.cards.length} · ${G.wrong.join(" · ")}`);setMsg(`${G.ok} giuste su ${G.cards.length}. Ne servivano ${L.pass}, riprova.`);swipeStart(L)}}},260)}
+// sollevamento pesi
+function liftStart(L){G.reps=0;G.fill=0;G.on=false;G.t=0;$("#lf").innerHTML=`<div class="lift" id="lfs"><div class="bar" id="lfb" style="bottom:20px"></div></div><p><b id="lfr">0</b> di ${L.reps} ripetizioni · <span id="lft">${L.secs}</span> s</p><button class="bigb" data-a="lift">SOLLEVA</button>`}
+function liftTap(){const L=LESSONS[G.d];if(!G.on){G.on=true;G.t0=performance.now();G.reps=0;G.fill=0;G.iv=setInterval(()=>{const left=L.secs-(performance.now()-G.t0)/1000;G.fill=Math.max(0,G.fill-.035);liftDraw(left);if(left<=0){clearInterval(G.iv);G.on=false;fail(G.d,`${G.reps} ripetizioni`);setMsg(`${G.reps} ripetizioni. Il professore ride. Riprova!`);liftStart(L)}},50);timers.push(G.iv)}
+ const need=4+Math.floor(G.reps/5)*2;G.fill+=1/need;if(G.fill>=1){G.fill=0;G.reps++;navigator.vibrate&&navigator.vibrate(25);if(G.reps>=L.reps){clearInterval(G.iv);G.on=false;solve(G.d,`${G.reps} ripetizioni in ${Math.round((performance.now()-G.t0)/1000)} s`);return}}liftDraw()}
+function liftDraw(left){const b=$("#lfb");if(!b)return;b.style.bottom=(20+G.fill*170)+"px";b.style.setProperty("--pl",(18+Math.floor(G.reps/5)*8)+"px");$("#lfr").textContent=G.reps;if(left!=null)$("#lft").textContent=Math.ceil(Math.max(0,left))}
+// rispondi al servizio
+function serveGame(L){const{cv,ctx,W,Hh}=canvas();const SC=["0","15","30","40"];let me=0,op=0,ball=null,on=false,last=performance.now(),msgT="",msgU=0,n=0,swing=0;const zy0=Hh-150,zy1=Hh-60;
+ function score(){if(me>=4&&me-op>=2)return"Game Kevin!";if(op>=4&&op-me>=2)return"Game avversario";if(me>=3&&op>=3)return me===op?"Parità":me>op?"Vantaggio Kevin":"Vantaggio avversario";return`${SC[Math.min(me,3)]} - ${SC[Math.min(op,3)]}`}
+ function serve(){n++;const sp=Hh*(.55+Math.min(n,14)*.045);const x0=W/2+(Math.random()-.5)*W*.3,x1=W*.2+Math.random()*W*.6;ball={x:x0,y:60,x0,x1,t:0,T:(Hh-60)/sp,hit:false,back:false}}
+ function draw(){ctx.fillStyle="#2f6fa8";ctx.fillRect(0,0,W,Hh);const m=18;ctx.fillStyle="#3c7fc0";ctx.fillRect(m,m,W-2*m,Hh-2*m);ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(m,m,W-2*m,Hh-2*m);ctx.beginPath();ctx.moveTo(m,Hh/2);ctx.lineTo(W-m,Hh/2);ctx.stroke();ctx.beginPath();ctx.moveTo(W/2,Hh*.27);ctx.lineTo(W/2,Hh*.73);ctx.moveTo(m+24,Hh*.27);ctx.lineTo(W-m-24,Hh*.27);ctx.moveTo(m+24,Hh*.73);ctx.lineTo(W-m-24,Hh*.73);ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.85)";ctx.fillRect(m,Hh/2-3,W-2*m,6);ctx.fillStyle="rgba(227,188,126,.28)";ctx.fillRect(m,zy0,W-2*m,zy1-zy0);ctx.strokeStyle="rgba(227,188,126,.8)";ctx.setLineDash([6,6]);ctx.strokeRect(m,zy0,W-2*m,zy1-zy0);ctx.setLineDash([]);
+  ctx.fillStyle="#9b2c2c";ctx.beginPath();ctx.arc(W/2,42,12,0,7);ctx.fill();
+  if(ball){const hgt=Math.sin(Math.min(1,ball.t/ball.T)*Math.PI*2)*18*(ball.back?0:1);ctx.fillStyle="rgba(0,0,0,.25)";ctx.beginPath();ctx.ellipse(ball.x,ball.y+6,8,3,0,0,7);ctx.fill();ctx.fillStyle="#dff24a";ctx.beginPath();ctx.arc(ball.x,ball.y-Math.abs(hgt),9,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(ball.x-4,ball.y-Math.abs(hgt),7,-1,1);ctx.stroke()}
+  if(swing>0){ctx.save();ctx.translate(W/2,Hh-34);ctx.rotate(-swing);ctx.fillStyle="#1d2b5a";ctx.fillRect(-5,0,10,30);ctx.strokeStyle="#1d2b5a";ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(0,-14,16,20,0,0,7);ctx.stroke();ctx.restore()}
+  ctx.fillStyle="rgba(10,19,48,.8)";ctx.fillRect(W/2-90,Hh/2-22,180,44);txt(ctx,score(),W/2,Hh/2+7,20);if(msgU>0)txt(ctx,msgT,W/2,Hh*.38,22);if(!on)txt(ctx,me||op?"Tocca per il prossimo game":"Tocca per iniziare",W/2,Hh*.62)}
+ function point(mine,t){if(mine)me++;else op++;msgT=t;msgU=1;ball=null;const sc=score();hud(sc);if(sc==="Game Kevin!"){on=false;setTimeout(()=>solve(G.d,`game vinto, ${n} servizi`),700);return}if(sc==="Game avversario"){on=false;fail(G.d,"game perso");return}timers.push(setTimeout(()=>{if(on)serve()},900))}
+ function step(now){const dt=Math.min(.033,(now-last)/1000);last=now;swing=Math.max(0,swing-dt*6);msgU=Math.max(0,msgU-dt*.9);
+  if(on&&ball){ball.t+=dt;if(ball.back){ball.y-=Hh*1.6*dt;if(ball.y<20)point(true,"Punto tuo!")}else{const p=ball.t/ball.T;ball.y=60+(Hh-60)*p;ball.x=ball.x0+(ball.x1-ball.x0)*p;if(ball.y>zy1+20)point(false,"Troppo tardi!")}}draw();G.raf=requestAnimationFrame(step)}
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left;if(!on){on=true;me=0;op=0;n=0;hud(score());serve();return}if(!ball||ball.back)return;swing=1.2;
+  if(ball.y>=zy0-10&&ball.y<=zy1+10&&Math.abs(x-ball.x)<W*.3){ball.back=true;navigator.vibrate&&navigator.vibrate(30)}else if(ball.y<zy0-10)point(false,"Troppo presto!");else point(false,"Mancata!")});
+ hud("0 - 0");G.raf=requestAnimationFrame(step)}
+// flappy gufo
+function flappyGame(L){const{cv,ctx,W,Hh}=canvas();const gap=Math.max(150,Hh*.3),tw=62,sp=W*.42;let y=Hh/2,vy=0,on=false,dead=false,passed=0,towers=[],last=performance.now(),flap=0;
+ function reset(){y=Hh/2;vy=0;passed=0;towers=[];for(let i=0;i<3;i++)towers.push(nt(W+30+i*(W*.62)))}
+ function nt(x){return{x,g:90+Math.random()*(Hh-180-gap)+gap/2,ok:false}}reset();
+ function tower(x,top,bot){ctx.fillStyle="#22356f";ctx.fillRect(x,0,tw,top);ctx.fillRect(x,bot,tw,Hh-bot);ctx.fillStyle="#2e4690";for(let i=0;i<4;i++){ctx.fillRect(x-6+i*19,top-12,12,12);ctx.fillRect(x-6+i*19,bot,12,12)}ctx.fillStyle="#1a2a58";ctx.fillRect(x-6,top-6,tw+12,6);ctx.fillRect(x-6,bot+12,tw+12,6);ctx.fillStyle="#ecc98f";ctx.fillRect(x+tw/2-4,top-60,8,12);ctx.fillRect(x+tw/2-4,bot+50,8,12)}
+ function owlAt(x,y){ctx.save();ctx.translate(x,y);ctx.rotate(Math.max(-.5,Math.min(.8,vy/600)));ctx.fillStyle="#8a6a45";const w=Math.sin(flap)*10;ctx.beginPath();ctx.ellipse(-14,-2+w,12,6,-.6,0,7);ctx.ellipse(14,-2+w,12,6,.6,0,7);ctx.fill();ctx.fillStyle="#a5835a";ctx.beginPath();ctx.ellipse(0,0,15,18,0,0,7);ctx.fill();ctx.fillStyle="#e8d6b0";ctx.beginPath();ctx.ellipse(0,5,9,11,0,0,7);ctx.fill();ctx.fillStyle="#f4e7c9";ctx.beginPath();ctx.arc(-6,-6,6,0,7);ctx.arc(6,-6,6,0,7);ctx.fill();ctx.fillStyle="#1a1206";ctx.beginPath();ctx.arc(-5,-6,3,0,7);ctx.arc(7,-6,3,0,7);ctx.fill();ctx.fillStyle="#c8924e";ctx.beginPath();ctx.moveTo(-3,0);ctx.lineTo(0,5);ctx.lineTo(3,0);ctx.fill();ctx.restore()}
+ function draw(){const g=ctx.createLinearGradient(0,0,0,Hh);g.addColorStop(0,"#070d24");g.addColorStop(1,"#1d3168");ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);ctx.fillStyle="#f4e7c9";ctx.beginPath();ctx.arc(W*.8,Hh*.15,22,0,7);ctx.fill();
+  towers.forEach(t=>tower(t.x,t.g-gap/2,t.g+gap/2));owlAt(W*.28,y);if(!on)txt(ctx,dead?"Bum! Tocca per riprovare":"Tocca per volare",W/2,Hh*.42)}
+ function step(now){const dt=Math.min(.033,(now-last)/1000);last=now;flap+=dt*(on?18:6);if(on){vy+=Hh*1.7*dt;y+=vy*dt;towers.forEach(t=>{t.x-=sp*dt;if(!t.ok&&t.x+tw<W*.28-15){t.ok=true;passed++;hud(`<b>${passed}</b> torri di ${L.goal}`);if(passed>=L.goal){on=false;setTimeout(()=>solve(G.d,`${passed} torri`),300)}}});
+  if(towers[0].x<-tw-20){towers.shift();towers.push(nt(towers[towers.length-1].x+W*.62))}
+  const ox=W*.28,hit=y<14||y>Hh-14||towers.some(t=>ox+13>t.x&&ox-13<t.x+tw&&(y-13<t.g-gap/2||y+13>t.g+gap/2));if(hit){on=false;dead=true;navigator.vibrate&&navigator.vibrate(120);fail(G.d,`${passed} torri`)}}
+  draw();G.raf=requestAnimationFrame(step)}
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();if(!on){if(passed>=L.goal)return;reset();on=true;dead=false;hud(`<b>0</b> torri di ${L.goal}`)}vy=-Hh*.62});
+ hud(`<b>0</b> torri di ${L.goal}`);G.raf=requestAnimationFrame(step)}
+// labirinto
+function mazeGame(L){const{cv,ctx,W,Hh}=canvas();const C=L.cols,R=L.rows,cs=Math.min(W/C,Hh/R),ox=(W-cs*C)/2,oy=(Hh-cs*R)/2;const r=rng(424242);
+ const wall=[...Array(C*R)].map(()=>[1,1,1,1]);const seen=new Set([0]);const st=[0];const D=[[0,-1],[1,0],[0,1],[-1,0]];
+ while(st.length){const c=st[st.length-1],x=c%C,y=Math.floor(c/C);const nb=D.map((d,i)=>[x+d[0],y+d[1],i]).filter(([a,b])=>a>=0&&b>=0&&a<C&&b<R&&!seen.has(b*C+a));if(!nb.length){st.pop();continue}const[a,b,i]=nb[Math.floor(r()*nb.length)];wall[c][i]=0;wall[b*C+a][(i+2)%4]=0;seen.add(b*C+a);st.push(b*C+a)}
+ G.mz={x:0,y:0,px:0,py:0,moves:0,done:false};
+ function draw(){const m=G.mz;ctx.fillStyle="#0e1a40";ctx.fillRect(0,0,W,Hh);ctx.strokeStyle="#b8864b";ctx.lineWidth=3;ctx.lineCap="round";
+  for(let c=0;c<C*R;c++){const x=ox+(c%C)*cs,y=oy+Math.floor(c/C)*cs,w=wall[c];ctx.beginPath();if(w[0]){ctx.moveTo(x,y);ctx.lineTo(x+cs,y)}if(w[1]){ctx.moveTo(x+cs,y);ctx.lineTo(x+cs,y+cs)}if(w[2]){ctx.moveTo(x,y+cs);ctx.lineTo(x+cs,y+cs)}if(w[3]){ctx.moveTo(x,y);ctx.lineTo(x,y+cs)}ctx.stroke()}
+  const cx=ox+(m.px+.5)*cs,cy=oy+(m.py+.5)*cs;const g=ctx.createRadialGradient(cx,cy,cs*.6,cx,cy,cs*2.6);g.addColorStop(0,"rgba(3,6,18,0)");g.addColorStop(1,"rgba(3,6,18,.97)");ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);
+  const ex=ox+(C-.5)*cs,ey=oy+(R-.5)*cs;const eg=ctx.createRadialGradient(ex,ey,0,ex,ey,cs*.8);eg.addColorStop(0,"rgba(236,201,143,.95)");eg.addColorStop(1,"rgba(236,201,143,0)");ctx.fillStyle=eg;ctx.beginPath();ctx.arc(ex,ey,cs*.8,0,7);ctx.fill();
+  ctx.fillStyle="#f4e7c9";ctx.fillRect(cx-cs*.12,cy-cs*.05,cs*.24,cs*.32);const fl=1+Math.sin(performance.now()/90)*.15;ctx.fillStyle="#ffcc55";ctx.beginPath();ctx.ellipse(cx,cy-cs*.15,cs*.08,cs*.15*fl,0,0,7);ctx.fill()}
+ function step(){const m=G.mz;m.px+=(m.x-m.px)*.35;m.py+=(m.y-m.py)*.35;draw();G.raf=requestAnimationFrame(step)}
+ G.mzMove=(dx,dy)=>{const m=G.mz;if(m.done)return;const di=D.findIndex(d=>d[0]===dx&&d[1]===dy);let moved=false;
+  while(true){const c=m.y*C+m.x;if(wall[c][di])break;m.x+=dx;m.y+=dy;moved=true;const c2=m.y*C+m.x;const open=wall[c2].filter(w=>!w).length;if(open!==2||wall[c2][di])break;if(m.x===C-1&&m.y===R-1)break}
+  if(moved){m.moves++;hud(`Mosse ${m.moves}`)}if(m.x===C-1&&m.y===R-1){m.done=true;setTimeout(()=>solve(G.d,`${m.moves} mosse`),500)}};
+ let s0=null;cv.addEventListener("pointerdown",e=>{s0=[e.clientX,e.clientY]});cv.addEventListener("pointerup",e=>{if(!s0)return;const dx=e.clientX-s0[0],dy=e.clientY-s0[1];s0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;if(Math.abs(dx)>Math.abs(dy))G.mzMove(Math.sign(dx),0);else G.mzMove(0,Math.sign(dy))});
+ hud("Mosse 0");G.raf=requestAnimationFrame(step)}
+// ===== esiti
+function solve(d,detail){const r=dayRec(d);r.solved=true;r.at=Date.now();delete r.wordle;r.attempts++;log("vinta",d,detail);save();msg="";render();owl(d,true)}
+function owl(d,fresh){const L=DAYLET[d],msg=S.letters[d];if(fresh){modal(`<div class="parch center"><p class="kick" style="color:#5a3b10">Sfida vinta</p>${L?`<p>Hai conquistato una nuova runa</p><div style="color:#5a3b10;width:64px;margin:0 auto">${glyph(L)}</div><p style="font:700 26px Cinzel,serif;margin:4px 0 10px">= ${L}</p>`:""}${msg?`<p id="owlt" style="white-space:pre-line;font-style:italic"></p>`:'<span id="owlt"></span>'}<p><button data-a="toWheel" data-d="${d}">Gira la ruota</button></p></div>`);if(msg)$("#owlt").textContent=msg;return}
+ modal(`<div class="parch center">${L?`<p>La runa di questa lezione</p><div style="color:#5a3b10;width:64px;margin:0 auto">${glyph(L)}</div><p style="font:700 26px Cinzel,serif;margin:4px 0 10px">= ${L}</p>`:""}${msg?`<p id="owlt2" style="white-space:pre-line;font-style:italic"></p>`:""}<p><button data-a="close">Chiudi</button></p></div>`);if(msg)$("#owlt2").textContent=msg}
+// ruota della fortuna
+function wheelModal(d){const items=S.wheel.slice(0,12);modal(`<div class="parch center"><h2>La ruota del gufo</h2><p>Gira la ruota e vinci un mini premio.</p><div style="position:relative;width:min(300px,78vw);aspect-ratio:1;margin:10px auto"><canvas id="wh" style="width:100%;height:100%"></canvas><div style="position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #9b2c2c"></div></div><p id="whr" style="font:700 20px Cinzel,serif;min-height:28px"></p><p><button id="whb" data-a="spin" data-d="${d}">Gira!</button></p></div>`);
+ const cv=$("#wh"),W=cv.clientWidth,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=W*dpr;const c=cv.getContext("2d");c.scale(dpr,dpr);G.wh={c,W,items,a:0};drawWheel()}
+function drawWheel(){const{c,W,items,a}=G.wh,n=items.length,r=W/2;c.clearRect(0,0,W,W);c.save();c.translate(r,r);c.rotate(a);for(let i=0;i<n;i++){c.beginPath();c.moveTo(0,0);c.arc(0,0,r-4,i*2*Math.PI/n,(i+1)*2*Math.PI/n);c.fillStyle=i%2?"#b8864b":"#1a2f6e";c.fill();c.strokeStyle="#f4e7c9";c.lineWidth=2;c.stroke();
+  c.save();c.rotate((i+.5)*2*Math.PI/n);c.fillStyle=i%2?"#1a1206":"#f4e7c9";c.font=`600 ${Math.max(10,W/28)}px 'EB Garamond',serif`;c.textAlign="right";c.textBaseline="middle";let t=items[i];if(t.length>18)t=t.slice(0,17)+"…";c.fillText(t,r-12,0);c.restore()}
+ c.beginPath();c.arc(0,0,r*.12,0,7);c.fillStyle="#f4e7c9";c.fill();c.restore()}
+function spin(d){const w=G.wh;if(!w||w.busy)return;w.busy=true;$("#whb").disabled=true;const n=w.items.length,k=Math.floor(Math.random()*n);
+ const target=-Math.PI/2-(k+.5)*2*Math.PI/n,start=w.a,end=target-2*Math.PI*(6+Math.floor(Math.random()*2))-((start%(2*Math.PI))-0),T=4200,t0=performance.now();
+ const fin=start+((end-start)%(2*Math.PI))-2*Math.PI*6;
+ (function an(t){const p=Math.min(1,(t-t0)/T),e=1-Math.pow(1-p,3);w.a=start+(fin-start)*e;drawWheel();if(p<1)requestAnimationFrame(an);else{const text=w.items[k];$("#whr").textContent=/^jolly$/i.test(text.trim())?"Jolly! Il prossimo aiuto è gratis":/cancella un pegno/i.test(text)?"Un pegno è stato cancellato!":text;
+  const jolly=/jolly/i.test(text),none=/^(niente|ritenta|nulla)/i.test(text.trim()),canc=/cancella un pegno/i.test(text);if(canc){const pg=P.pegni.find(x=>!x.paid&&!S.paid.includes(x.id));if(pg){pg.paid=true;pg.cancelled=true;log("pegno cancellato dalla ruota",d,pg.text)}else{P.free=(P.free||0)+1}}else if(jolly)P.free=(P.free||0)+1;else if(!none)P.prizes.push({id:"p"+d+"-"+Date.now().toString(36),day:d,text,at:Date.now(),used:false});log("ruota",d,text);save();
+  $("#whb").outerHTML=none?'<button data-a="close">Pazienza…</button>':'<button data-a="close">Evviva!</button>';if(navigator.vibrate)navigator.vibrate(60)}})(t0)}
+function hatPlay(){if(hatI>=HAT.length-1)return;clearTimeout(hatPlay.t);hatPlay.t=setTimeout(()=>{hatI++;render();hatPlay()},HAT[hatI][1])}
+// musica: carillon originale in mi minore, generato dal telefono
+const MEL=[["E5",1],["G5",1],["B5",1],["A5",2],["G5",1],["F#5",1],["A5",1],["C6",1],["B5",2],["A5",1],["G5",1],["B5",1],["E6",1],["D6",2],["B5",1],["C6",1],["A5",1],["F#5",1],["G5",3],
+ ["B5",1],["A5",1],["G5",1],["F#5",2],["E5",1],["D5",1],["F#5",1],["A5",1],["G5",2],["E5",1],["C5",1],["E5",1],["G5",1],["F#5",2],["D5",1],["E5",3],[null,3]];
+const BASS=["E3","C3","D3","G3","C3","B2","A2","E3","E3","C3","D3","G3","C3","D3","B2","E3"];
+const FQ=n=>{const m=n.match(/([A-G])(#?)(\d)/);const i={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0);return 440*Math.pow(2,(i+12*(+m[3]+1)-69)/12)};
+const MU={on:false,t:0,i:0,bar:0,beat:0,iv:null,ctx:null,g:null};
+function audio(){if(!MU.ctx){MU.ctx=new(window.AudioContext||window.webkitAudioContext)();const c=MU.ctx;MU.g=c.createGain();MU.g.gain.value=.8;const rv=c.createConvolver();const len=c.sampleRate*2.8,buf=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rv.buffer=buf;const wet=c.createGain();wet.gain.value=.45;MU.g.connect(c.destination);MU.g.connect(rv);rv.connect(wet);wet.connect(c.destination)}MU.ctx.resume();return MU.ctx}
+// celesta: fondamentale + parziali brillanti che svaniscono in fretta
+function note(f,at,dur,vol){const c=MU.ctx;[[1,1,dur],[2,.35,dur*.45],[3.01,.12,dur*.25],[4.2,.06,.18]].forEach(([m,v,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*m;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol*v,at+.004);g.gain.exponentialRampToValueAtTime(.0004,at+d);o.connect(g);g.connect(MU.g);o.start(at);o.stop(at+d+.05)})}
+// archi morbidi per il basso
+function pad(f,at,dur,vol){const c=MU.ctx,fl=c.createBiquadFilter(),g=c.createGain();fl.type="lowpass";fl.frequency.value=900;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.35);g.gain.setValueAtTime(vol,at+dur-.3);g.gain.linearRampToValueAtTime(0,at+dur+.4);[0,4,-4].forEach(dt=>{const o=c.createOscillator();o.type="sawtooth";o.frequency.value=f;o.detune.value=dt;o.connect(fl);o.start(at);o.stop(at+dur+.5)});fl.connect(g);g.connect(MU.g)}
+let tuneT=0;function playTune(n){const c=audio();const wasOn=MU.on;if(wasOn){clearInterval(MU.iv);MU.g.gain.setTargetAtTime(0,c.currentTime,.1)}let t=c.currentTime+.25;const B=.42;const g0=MU.g.gain.value;n.forEach(([x,l])=>{note(FQ(x),t,1.4,.22);t+=l*B});clearTimeout(tuneT);const tmp=c.createGain();MU.g.gain.setTargetAtTime(.8,c.currentTime+.2,.05);tuneT=setTimeout(()=>{if(wasOn&&MU.on)music(true)},(t-c.currentTime+.8)*1000)}
+function tick(){const c=MU.ctx,B=.36;while(MU.t<c.currentTime+.5){const [n,l]=MEL[MU.i];if(n)note(FQ(n),MU.t,1.8,.14);MU.t+=l*B;MU.i=(MU.i+1)%MEL.length}
+ while(MU.bt<c.currentTime+.5){const f=FQ(BASS[MU.bar%BASS.length]);pad(f,MU.bt,3*B,.022);pad(f*1.5,MU.bt,3*B,.012);MU.bt+=3*B;MU.bar++}}
+function music(on){try{if(on){audio();MU.g.gain.setTargetAtTime(.8,MU.ctx.currentTime,.05);MU.t=MU.bt=MU.ctx.currentTime+.1;MU.i=0;MU.bar=0;clearInterval(MU.iv);MU.iv=setInterval(tick,100);tick()}else{clearInterval(MU.iv)}}catch(e){on=false}
+ MU.on=on;$("#mus").classList.toggle("off",!on);ls.set("kv-music",on)}
+$("#mus").addEventListener("click",()=>music(!MU.on));
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&MU.on){clearInterval(MU.iv);MU.ctx&&MU.ctx.suspend()}else if(!document.hidden&&MU.on)music(true)});
+// la prima volta parte al primo tocco, se non l'ha spenta
+addEventListener("pointerdown",function first(e){removeEventListener("pointerdown",first);if(e.target.id!=="mus"&&ls.get("kv-music")!==false)music(true)});
+let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(stage==="install")render()});
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,d=+b.dataset.d;
+ const go=s=>{stage=s;render();scrollTo(0,0)};
+ if(a==="toInstall")go("install");else if(a==="toReg")go("reg");else if(a==="toLogin")go("login");else if(a==="toLetter")go("letter");
+ else if(a==="install"&&deferred){deferred.prompt();deferred=null}
+ else if(a==="sortAns"){sortA.push(SORTQ[sortI].o[+b.dataset.i]);if(sortI<SORTQ.length-1){sortI++;render()}else{P.answers=sortA;hatI=0;render();hatPlay()}}
+ else if(a==="hatNext"){hatI=Math.min(hatI+1,HAT.length-1);render();hatPlay()}
+ else if(a==="adPaid"){api("setPaid",{pw:sessionStorage.getItem("kv-admin"),id:b.dataset.id,paid:b.checked}).then(()=>toast(b.checked?"Segnato come pagato":"Tolto")).catch(()=>{toast("Non sono riuscito a salvare");b.checked=!b.checked})}
+ else if(a==="adRefresh")adLoad(sessionStorage.getItem("kv-admin")).catch(()=>toast("Non riesco ad aggiornare"));
+ else if(a==="scrDone"){P.scratched=true;save();render();scrollTo(0,0)}
+ else if(a==="enter"){P.sorted=true;log("smistato","",`Corvonero (dopo Tassorosso) · ${P.answers.join(" / ")}`);save();hatI=-1;render();scrollTo(0,0)}
+ else if(a==="tile"){if(!isOpen(d)){toast(`Si apre il ${d} dicembre a mezzanotte`);return}if(isClosed(d)){toast("Questa lezione si è chiusa a mezzanotte. La runa è persa, ma il 23 potrai indovinare la lettera.");return}const r=dayRec(d);if(!r.opened){r.opened=Date.now();log("aperta",d);save()}V={v:"lesson",d};msg="";render();scrollTo(0,0)}
+ else if(a==="back"){V={v:"home"};render()}
+ else if(a==="owl")owl(d,false);else if(a==="close")closeModal();
+ else if(a==="hint"){const r=dayRec(d);if((P.free||0)>0){P.free--;r.hints++;log("aiuto con jolly",d);save();render();toast("Jolly usato, niente pegno!");return}const pool=S.pegni.length?S.pegni:DEF_PEGNI;const t=pool[Math.floor(Math.random()*pool.length)];r.hints++;const pg={id:d+"-"+Date.now().toString(36),day:d,text:t,at:Date.now()};P.pegni.push(pg);outPeg.push(pg);log("aiuto",d,t);save();render();modal(`<div class="parch center">${OWL}<div class="late"><h2>Il gufo ti aiuta</h2><p>Ecco il tuo aiuto, lo trovi sotto la sfida. In cambio il gufo ti chiede questo pegno, da pagare di persona.</p><p id="pgt" style="font-size:22px"></p><p><button data-a="close">Affare fatto</button></p></div></div>`);$("#pgt").textContent=t}
+ else if(a==="finaleDone"){P.finale={done:true,at:Date.now()};log("finale decifrato");save();render()}
+ else if(a==="logout"){modal(`<div class="parch center"><h2>Uscire dal castello?</h2><p>Per rientrare ti serviranno il nome da mago e la parola d'ordine.</p><p class="row" style="justify-content:center"><button class="ghost" data-a="close">Resto</button><button data-a="logoutOk">Esci</button></p></div>`)}
+ else if(a==="logoutOk"){closeModal();ME=null;ls.set(NS+"me",null);P=blank();ls.set(NS+"prog",null);stage="login";render()}
+ else if(a==="key")key(b.dataset.k);else if(a==="mem")memTap(+b.dataset.i);else if(a==="ord")ordTap(b.dataset.t);
+ else if(a==="toWheel"){wheelModal(d)}
+ else if(a==="mz"){const[k1,k2]=b.dataset.k.split(",").map(Number);G.mzMove&&G.mzMove(k1,k2)}
+ else if(a==="giveup"){modal(`<div class="parch center"><h2>Ti arrendi?</h2><p>La runa sarà tua lo stesso, ma il gufo ti chiederà un pegno da pagare di persona. Niente ruota per oggi.</p><p class="row" style="justify-content:center"><button class="ghost" data-a="close">Riprovo</button><button data-a="giveupOk" data-d="${d}">Mi arrendo</button></p></div>`)}
+ else if(a==="giveupOk"){const r=dayRec(d);const pool=S.pegni.length?S.pegni:DEF_PEGNI;const t=pool[Math.floor(Math.random()*pool.length)];const pg={id:d+"-"+Date.now().toString(36),day:d,text:t,at:Date.now()};P.pegni.push(pg);outPeg.push(pg);r.solved=true;r.surrender=true;r.at=Date.now();delete r.wordle;log("arreso",d,t);save();msg="";render();const Lr=DAYLET[d];
+  modal(`<div class="parch center">${OWL}<div class="late"><h2>Il gufo accetta la resa</h2>${Lr?`<p>Ecco la tua runa</p><div style="color:#5a3b10;width:56px;margin:0 auto">${glyph(Lr)}</div><p style="font:700 24px Cinzel,serif;margin:4px 0 10px">= ${Lr}</p>`:""}<p>In cambio, questo pegno</p><p id="pgt" style="font-size:22px"></p><p><button data-a="close">Affare fatto</button></p></div></div>`);$("#pgt").textContent=t}
+ else if(a==="swGo")swDraw();else if(a==="swA")swAns(+b.dataset.k);else if(a==="lift")liftTap();
+ else if(a==="spin")spin(d);
+ else if(a==="useP"){const x=P.prizes.find(y=>y.id===b.dataset.id);if(!x)return;modal(`<div class="parch center"><h2>Riscattare il premio?</h2><p id="cft" style="font-size:20px"></p><p>Usalo quando Ari è con te: lei lo vedrà.</p><p class="row" style="justify-content:center"><button class="ghost" data-a="close">Non ora</button><button data-a="useOk" data-id="${esc(x.id)}">Riscatto!</button></p></div>`);$("#cft").textContent=x.text}
+ else if(a==="useOk"){const x=P.prizes.find(y=>y.id===b.dataset.id);if(x){x.used=true;x.usedAt=Date.now();log("premio riscattato",x.day,x.text);save()}closeModal();render();toast("Premio riscattato! Vai a reclamarlo 😄")}
+ else if(a==="payP"){const x=P.pegni.find(y=>y.id===b.dataset.id);if(!x)return;modal(`<div class="parch center"><h2>Pegno pagato?</h2><p id="cft" style="font-size:20px"></p><p>Attento, il gufo controlla. Ari riceverà la notizia.</p><p class="row" style="justify-content:center"><button class="ghost" data-a="close">Non ancora</button><button data-a="payOk" data-id="${esc(x.id)}">Pagato</button></p></div>`);$("#cft").textContent=x.text}
+ else if(a==="payOk"){const x=P.pegni.find(y=>y.id===b.dataset.id);if(x){x.paid=true;x.paidAt=Date.now();log("pegno pagato",x.day,x.text);save()}closeModal();render();toast("Pegno segnato come pagato")}
+ else if(a==="whoMore"){G.shown++;drawWho()}
+ else if(a==="sl")slTap(+b.dataset.i);
+ else if(a==="acc"){const L=LESSONS[V.d],i=+b.dataset.i;if(i===L.a){solve(V.d,L.suspects[i]);setTimeout(()=>{const o=$("#owlt");if(o)o.textContent=L.reveal+"\n\n"+o.textContent},50)}else{fail(V.d,L.suspects[i]);b.disabled=true;setMsg("Ha un alibi di ferro. Rileggi bene le testimonianze.")}}
+ else if(a==="play")playTune(LESSONS[V.d].songs[+b.dataset.i].n);
+ else if(a==="tuneOk"){const L=LESSONS[V.d];let ok=0,miss=0;const w=[];L.songs.forEach((g,i)=>{const c=document.querySelector(`input[name=t${i}]:checked`);if(!c){miss++;return}if(+c.value===g.a)ok++;else w.push(g.o[+c.value])});if(miss){setMsg("Scegli un titolo per ogni melodia.");return}if(ok>=L.pass)solve(V.d,`${ok}/6`);else{fail(V.d,`${ok}/6 · ${w.join(" · ")}`);setMsg(`${ok} su 6. Riascolta bene e riprova.`)}}
+ else if(a==="mtL"){if(!G.ok.includes(b.dataset.t)){G.sel=b.dataset.t;drawMatch()}}else if(a==="mtR")mtR(b.dataset.t);
+ else if(a==="lk"){const i=+b.dataset.i;G.code[i]=(G.code[i]+ +b.dataset.s+10)%10;$("#lk"+i).textContent=G.code[i]}
+ else if(a==="lkTry"){const c=G.code.join("");if(h(c)===LESSONS[G.d].a)solve(G.d,c);else{fail(G.d,c);setMsg("Il lucchetto non si apre. Ricontrolla gli appunti.")}}
+ else if(a==="ordReset"){G.pick=[];drawOrd()}
+ else if(a==="simStart"){b.style.display="none";G.seq=[Math.floor(Math.random()*4)];simPlay()}else if(a==="sim")simTap(+b.dataset.i);
+});
+document.addEventListener("keydown",e=>{if(G.ans&&!e.target.matches("input")){if(/^[a-z]$/i.test(e.key))key(e.key.toUpperCase());else if(e.key==="Backspace")key("⌫");else if(e.key==="Enter")key("↵")}});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target;
+ if(f.id==="rf"||f.id==="lf"){const err=$("#ferr");const reg=f.id==="rf";const nick=(reg?$("#rk"):$("#lk")).value.trim().slice(0,60),pw=(reg?$("#rp"):$("#lp")).value;
+  if(reg&&pw!==$("#rp2").value){err.textContent="Le due parole d'ordine non coincidono.";return}const hh=h("kv:"+pw);const btn=f.querySelector("button");btn.disabled=true;err.textContent="";
+  try{if(!API){if(!reg){const old=ls.get(NS+"local");if(!old||nm(old.nick)!==nm(nick)||old.h!==hh)throw{code:"auth"}}ME={id:"",nick,h:hh};ls.set(NS+"local",ME)}
+   else if(reg){const j=await api("register",{nick,name:$("#rn").value.trim().slice(0,60),h:hh});ME={id:j.id,nick,h:hh}}
+   else{const j=await api("login",{nick,h:hh});ME={id:j.id,nick:j.nick||nick,h:hh};if(j.data&&(!P.updated||(j.data.updated||0)>=P.updated))P=Object.assign(blank(),j.data)}
+   ls.set(NS+"me",ME);if(reg){P=blank();log("registrato","",nick)}else log("accesso");save();loadSettings();stage="";sortI=0;render();scrollTo(0,0)}
+  catch(x){btn.disabled=false;err.textContent=x.code==="taken"?"Questo nome da mago è già nel registro. Se sei tu, entra da \"Sei già iscritto\".":x.code==="auth"?"Nome da mago o parola d'ordine sbagliati.":"Il gufo non riesce a raggiungere il castello. Controlla la connessione e riprova."}
+  return}
+ if(f.id==="wf"){const v=$("#wans").value;if(v.trim())whoTry(v);return}
+ if(f.id==="af"){const pw=$("#apw").value;try{await adLoad(pw)}catch(x){$("#ferr").textContent=x.code==="auth"?"Parola d'ordine sbagliata.":"Non riesco a raggiungere il foglio."}return}
+ if(f.id==="gf"){const dd=$("#gd").value.padStart(2,"0"),mm=$("#gm").value.padStart(2,"0"),yy=$("#gy").value;const code=dd+mm+(yy.length===2?"20"+yy:yy);
+  if(!KISS||h(code)===KISS){P.gate=true;log("portone aperto","",code);save();render();scrollTo(0,0)}else{log("data sbagliata","",code);save();$("#ferr").textContent="Il portone non si apre. Ripensaci bene…"}return}
+ const d=V.d,L=LESSONS[d],r=dayRec(d);
+ if(f.id==="qf"){let ok=0,miss=0;const wrong=[];L.qs.forEach((q,i)=>{const c=f.querySelector(`input[name=q${i}]:checked`);if(!c){miss++;return}const t=q.o[+c.value];if(H(t)===q.a)ok++;else wrong.push(q.q===t?t:`${q.q}: ${t}`)});
+  if(miss){setMsg("Rispondi a tutte le domande prima di consegnare.");return}
+  if(ok>=L.pass)solve(d,`${ok}/${L.qs.length}`);else{fail(d,`${ok}/${L.qs.length} · ${wrong.join(" · ")}`);setMsg(`${ok} su ${L.qs.length}. Il professore scuote la testa, riprova.`)}}
+ else if(f.id==="ef"){const v=$("#ans").value;if(!v.trim())return;if((L.answers||[]).includes(H(v)))solve(d,v);else{fail(d,v);setMsg("Non è questa. Riprova.")}}
+ else if(f.id==="mf"){let all=true;const wrong=[];f.querySelectorAll("input[data-i]").forEach(inp=>{const it=L.items[+inp.dataset.i];const ok=it.a.includes(H(inp.value));inp.classList.toggle("ok",ok);inp.readOnly=ok;if(!ok){all=false;if(inp.value.trim())wrong.push(inp.value)}});
+  if(all)solve(d,"tutti giusti");else{fail(d,wrong.join(" · "));setMsg("Quelli in verde sono giusti. Ritenta gli altri.")}}
+ else if(f.id==="ff"){const g={};f.querySelectorAll("input[data-l]").forEach(i=>g[i.dataset.l]=i.value.toUpperCase());P.finale={done:false,guesses:g};
+  if(Object.keys(g).every(k=>g[k]===k)){P.finale={done:true,at:Date.now()};log("finale decifrato");save();render()}else{log("finale tentativo","",Object.values(g).join(""));save();render();toast("Qualche runa non torna, ricontrolla.")}}
+});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+setInterval(()=>{if(ME&&P.sorted&&V.v==="home"&&!$("#modal").classList.contains("on"))render()},60000);
+addEventListener("online",push);
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+if(ME){if(API)api("login",{nick:ME.nick,h:ME.h}).then(j=>{if(j.data&&(j.data.updated||0)>(P.updated||0)){P=Object.assign(blank(),j.data);ls.set(NS+"prog",P);render()}if(outLog.length||outPeg.length)push()}).catch(x=>{if(x.code==="auth"){ME=null;ls.set(NS+"me",null);stage="login";render()}});if(Date.now()-(P.lastSeen||0)>30*60*1000){P.lastSeen=Date.now();log("visita");save()}}
+loadSettings();
+if(ADMIN&&API&&sessionStorage.getItem("kv-admin"))adLoad(sessionStorage.getItem("kv-admin")).catch(()=>{});
+}
+</script></body></html>
