@@ -238,7 +238,7 @@ function letterView(){return`<div class="wrap screen"><div class="parch">
 <p>siamo lieti di informarti che, in vista del tuo trentesimo compleanno, sei stato ammesso a un corso accelerato di magia.</p>
 <p>Il corso dura 22 giorni. Ogni notte, allo scoccare della mezzanotte, si apre una nuova lezione con una sfida, che resta aperta solo fino alla mezzanotte successiva. Ogni sfida vinta ti fa conquistare una runa dell'alfabeto segreto e un giro della ruota dei premi.</p>
 <p>Il 23 dicembre, il giorno del tuo trentesimo compleanno, con le rune in mano potrai decifrare l'ultimo messaggio. Ti porterà dritto al tuo regalo.</p>
-<p>Se ti blocchi puoi chiedere aiuto al gufo, oppure arrenderti. La runa sarà tua lo stesso, ma ogni aiuto e ogni resa hanno un prezzo, da pagare di persona.</p>
+<p>Se ti blocchi puoi chiedere aiuto al gufo, oppure arrenderti. La runa sarà tua lo stesso, ma ogni aiuto e ogni resa hanno un prezzo, da pagare di persona. E occhio: se sbagli troppe volte, il gioco ricomincia e il gufo ti chiede un pegno.</p>
 <p>Prima di cominciare devi firmare il registro degli studenti. Poi il Cappello Parlante deciderà a quale casa appartieni.</p>
 <p style="margin-top:20px"><i>Con affetto e un pizzico di magia,<br>il tuo gufo personale</i></p>
 <p class="center" style="margin-top:22px"><button data-a="${standalone()?"toReg":"toInstall"}">Continua</button></p>
@@ -288,7 +288,7 @@ function lessonView(d){const L=LESSONS[d],r=dayRec(d);let body;
  if(d===23)body=finaleView();
  else if(!L)body=`<div class="card center"><p>Il professore sta ancora preparando questa lezione.</p><p class="mute">Ripassa più tardi, il gufo è in volo.</p></div>`;
  else if(r.solved)body=`<div class="card center"><p>${r.surrender?`Ti sei arreso, ma la runa è tua.${L.sol?" La soluzione era: "+esc(L.sol):""}`:`Sfida vinta ${r.hints?`con ${r.hints} aiut${r.hints>1?"i":"o"}`:"senza aiuti"}.`}</p>${DAYLET[d]?`<div class="runes" style="justify-content:center"><div class="rune">${glyph(DAYLET[d])}= ${DAYLET[d]}</div></div>`:`<p>Premio vinto: ${esc(S.premi[d]||DEF_PREMI[d]||"")}</p>`}<p><button data-a="owl" data-d="${d}">Rivedi la runa</button></p></div>`;
- else body=`<p style="white-space:pre-line">${esc(L.intro)}</p><div id="game">${gameHTML(d,L)}</div><p class="mute" id="gmsg">${esc(msg)}</p>
+ else body=`<p style="white-space:pre-line">${esc(L.intro)}</p><div id="game">${gameHTML(d,L)}</div><p class="mute" id="gmsg">${esc(msg)}</p>${(FAIL_MAX[L.type]??3)?`<p class="small mute">Tentativi sbagliati prima del pegno: ${r.fs||0} di ${FAIL_MAX[L.type]??3}</p>`:""}
 ${(L.hints||[]).slice(0,r.hints).map((t,i)=>`<p class="card small">Aiuto ${i+1}. ${esc(t)}</p>`).join("")}
 <p class="row">${(L.hints||[]).length>r.hints?`<button class="ghost" data-a="hint" data-d="${d}">Chiedi aiuto al gufo (costa un pegno)</button>`:""}<button class="ghost" data-a="giveup" data-d="${d}">Mi arrendo</button></p>`;
  return`<main class="wrap" style="padding-bottom:40px"><div class="top"><button class="ghost" data-a="back" aria-label="Torna alle lezioni">←</button><h2>${d===23?"23 dicembre":`Lezione del ${d}`}</h2></div><p class="kick">${esc(SUBJ[d])}${L&&L.t?" · "+esc(L.t):""}</p>${body}</main>`}
@@ -337,7 +337,12 @@ function startGame(d){const L=LESSONS[d];if(!L||dayRec(d).solved)return;G={d};
  if(L.type==="match"){G.l=shuffle(L.pairs.map(p=>p[0]));G.r=shuffle(L.pairs.map(p=>p[1]));G.ok=[];G.sel=null;drawMatch()}
  if(L.type==="wall")wallGame(L);if(L.type==="firefly")fireflyGame(L);if(L.type==="flappy")flappyGame(L);if(L.type==="serve")serveGame(L);if(L.type==="maze")mazeGame(L);if(L.type==="pick")pickGame(L);if(L.type==="swipe")swipeStart(L);if(L.type==="lift")liftStart(L);if(L.type==="ninja")ninjaGame(L);if(L.type==="car")carGame(L);
  if(L.type==="slide"){G.t=[0,1,2,3,4,5,6,7,8];let e=8;const r=rng(Date.now()%9999);for(let k=0;k<160;k++){const nb=[e-3,e+3,e%3?e-1:-1,e%3<2?e+1:-1].filter(x=>x>=0&&x<9);const n=nb[Math.floor(r()*nb.length)];[G.t[e],G.t[n]]=[G.t[n],G.t[e]];e=n}G.moves=0;drawSlide()}}
-function fail(d,detail){const r=dayRec(d);r.attempts++;if(detail){r.wrong.push(String(detail).slice(0,60));r.wrong=r.wrong.slice(-20)}log("tentativo",d,detail);save()}
+const FAIL_MAX={flappy:5,wall:5,ninja:5,simon:5,maze:0,slide:0};
+function fail(d,detail){const r=dayRec(d);r.attempts++;if(detail){r.wrong.push(String(detail).slice(0,60));r.wrong=r.wrong.slice(-20)}log("tentativo",d,detail);
+ const L=LESSONS[d],mx=L?(FAIL_MAX[L.type]??3):0;r.fs=(r.fs||0)+1;
+ if(mx&&r.fs>=mx){r.fs=0;delete r.wordle;const pool=S.pegni.length?S.pegni:DEF_PEGNI;const t=pool[Math.floor(Math.random()*pool.length)];const pg={id:d+"-"+Date.now().toString(36),day:d,text:t,at:Date.now()};P.pegni.push(pg);outPeg.push(pg);log("pegno per troppi tentativi",d,t);save();
+  setTimeout(()=>{if(V.v!=="lesson"||V.d!==d)return;msg="";render();modal(`<div class="parch center">${OWL}<div class="late"><h2>Troppi tentativi!</h2><p>Hai sbagliato ${mx} volte. Il gioco ricomincia da capo, e il gufo ti chiede un pegno.</p><p id="pgt" style="font-size:22px"></p><p><button data-a="close">Va bene, riprovo</button></p></div></div>`);$("#pgt").textContent=t},900);return}
+ save()}
 function setMsg(t){msg=t;const e=$("#gmsg");if(e)e.textContent=t}
 // wordle
 function drawWordle(){const rows=[...G.rows];if(rows.length<6)rows.push(G.cur);while(rows.length<6)rows.push("");
@@ -346,7 +351,7 @@ function drawWordle(){const rows=[...G.rows];if(rows.length<6)rows.push(G.cur);w
  $("#kb").innerHTML=["QWERTYUIOP","ASDFGHJKL","⌫ZXCVBNM↵"].map(r=>`<div>${[...r].map(k=>`<button data-a="key" data-k="${k}" class="${k==="⌫"||k==="↵"?"w":""} ${st[k]!=null?"c"+st[k]:""}">${k==="↵"?"Invio":k}</button>`).join("")}</div>`).join("")}
 function score(w){const n=G.n,a=G.ans.split(""),r=Array(n).fill(0),used=[];for(let i=0;i<n;i++)if(w[i]===a[i]){r[i]=2;used[i]=1}for(let i=0;i<n;i++)if(r[i]!==2){const j=a.findIndex((c,k)=>c===w[i]&&!used[k]&&w[k]!==a[k]);if(j>=0){r[i]=1;used[j]=1}}return r}
 function key(k){if(G.rows.length>=6&&!G.solved)return;if(k==="⌫")G.cur=G.cur.slice(0,-1);else if(k==="↵"){if(G.cur.length<G.n){setMsg(`Servono ${G.n} lettere.`);return}const w=G.cur;G.rows.push(w);G.cur="";const r=dayRec(G.d);r.wordle=G.rows.slice();
-  if(w===G.ans){drawWordle();setTimeout(()=>solve(G.d,w),600);return}fail(G.d,w);if(G.rows.length>=6){setMsg(`Niente da fare questa volta. Il professore ti concede un altro tentativo.`);r.wordle=[];save();const d=G.d;timers.push(setTimeout(()=>{if(V.d===d)render()},2500))}}
+  if(w===G.ans){drawWordle();setTimeout(()=>solve(G.d,w),600);return}r.wrong.push(w);r.wrong=r.wrong.slice(-20);log("parola",G.d,w);save();if(G.rows.length>=6){setMsg(`Niente da fare questa volta. Il professore ti concede un altro tentativo.`);r.wordle=[];fail(G.d,"6 parole finite");const d=G.d;timers.push(setTimeout(()=>{if(V.d===d)render()},2500))}}
  else if(G.cur.length<G.n)G.cur+=k;drawWordle()}
 // memory
 function drawMem(){$("#mem").innerHTML=G.cards.map((c,i)=>`<button data-a="mem" data-i="${i}" class="${c.ok?"ok":c.up?"up":""}" aria-label="carta">${c.up||c.ok?c.x:""}</button>`).join("");$("#mm").textContent=LESSONS[G.d].maxMoves?`Mosse ${G.moves} di ${LESSONS[G.d].maxMoves}`:`Mosse ${G.moves}`}
